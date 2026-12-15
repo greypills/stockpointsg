@@ -1,26 +1,11 @@
 "use client";
 
-import { FormEvent, useMemo, useState } from "react";
-import { useSearchParams } from "next/navigation";
-
-const segments = [
-  { value: "location-host", label: "Location host / customer site" },
-  { value: "partner-concept", label: "Vending / concept partner" },
-  { value: "machine-supplier", label: "Machine supplier" },
-  { value: "product-supplier", label: "Product supplier" },
-  { value: "gym-protein", label: "Gym / protein-drink concept" },
-  { value: "other", label: "Other" },
-] as const;
+import { FormEvent, useState } from "react";
+import { site, siteTypes } from "@/lib/site";
 
 type Status = "idle" | "submitting" | "success" | "error" | "unconfigured";
 
 export function ContactForm() {
-  const searchParams = useSearchParams();
-  const initialSegment = useMemo(() => {
-    const value = searchParams.get("segment") ?? "";
-    return segments.some((item) => item.value === value) ? value : "";
-  }, [searchParams]);
-
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
 
@@ -38,11 +23,11 @@ export function ContactForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           name: data.get("name"),
-          email: data.get("email"),
-          phone: data.get("phone"),
           organisation: data.get("organisation"),
-          segment: data.get("segment"),
+          siteType: data.get("siteType"),
+          location: data.get("location"),
           message: data.get("message"),
+          email: data.get("email"),
         }),
       });
 
@@ -56,40 +41,38 @@ export function ContactForm() {
         if (payload.code === "UNCONFIGURED") {
           setStatus("unconfigured");
           setMessage(
-            "The contact form is ready, but the delivery key is not set yet. Email stockpointsg@gmail.com or WhatsApp +65 9796 1116 directly.",
+            `Form delivery isn’t configured yet. WhatsApp ${site.whatsappDisplay} or email ${site.email}.`,
           );
           return;
         }
         setStatus("error");
         setMessage(
           payload.error ??
-            "Something went wrong. Please email stockpointsg@gmail.com or try WhatsApp.",
+            `Something went wrong. WhatsApp ${site.whatsappDisplay} or email ${site.email}.`,
         );
         return;
       }
 
       setStatus("success");
-      setMessage(
-        "Thanks — we received your note and will reply from stockpointsg@gmail.com.",
-      );
+      setMessage("Thanks — we’ll reply from stockpointsg@gmail.com shortly.");
       form.reset();
     } catch {
       setStatus("error");
       setMessage(
-        "Network error. Please email stockpointsg@gmail.com or WhatsApp +65 9796 1116.",
+        `Network error. WhatsApp ${site.whatsappDisplay} or email ${site.email}.`,
       );
     }
   }
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-5" noValidate>
-      <div className="grid gap-5 md:grid-cols-2">
+    <form onSubmit={onSubmit} className="grid gap-4" noValidate>
+      <div className="grid gap-4 sm:grid-cols-2">
         <div className="field">
           <label htmlFor="name">Name</label>
           <input id="name" name="name" autoComplete="name" required />
         </div>
         <div className="field">
-          <label htmlFor="email">Email</label>
+          <label htmlFor="email">Work email</label>
           <input
             id="email"
             name="email"
@@ -100,47 +83,39 @@ export function ContactForm() {
         </div>
       </div>
 
-      <div className="grid gap-5 md:grid-cols-2">
-        <div className="field">
-          <label htmlFor="phone">Phone / WhatsApp</label>
-          <input
-            id="phone"
-            name="phone"
-            type="tel"
-            autoComplete="tel"
-            placeholder="+65 …"
-            required
-          />
-        </div>
-        <div className="field">
-          <label htmlFor="organisation">Organisation</label>
-          <input
-            id="organisation"
-            name="organisation"
-            autoComplete="organization"
-            required
-          />
-        </div>
+      <div className="field">
+        <label htmlFor="organisation">Organisation</label>
+        <input
+          id="organisation"
+          name="organisation"
+          autoComplete="organization"
+          required
+        />
       </div>
 
-      <div className="field">
-        <label htmlFor="segment">Segment / role</label>
-        <select
-          id="segment"
-          name="segment"
-          required
-          defaultValue={initialSegment}
-          key={initialSegment || "empty"}
-        >
-          <option value="" disabled>
-            Select one
-          </option>
-          {segments.map((item) => (
-            <option key={item.value} value={item.value}>
-              {item.label}
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div className="field">
+          <label htmlFor="siteType">Site type</label>
+          <select id="siteType" name="siteType" required defaultValue="">
+            <option value="" disabled>
+              Select one
             </option>
-          ))}
-        </select>
+            {siteTypes.map((item) => (
+              <option key={item.value} value={item.value}>
+                {item.label}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className="field">
+          <label htmlFor="location">Site location</label>
+          <input
+            id="location"
+            name="location"
+            placeholder="e.g. Jurong West / CBD"
+            required
+          />
+        </div>
       </div>
 
       <div className="field">
@@ -149,7 +124,7 @@ export function ContactForm() {
           id="message"
           name="message"
           required
-          placeholder="Tell us about your site, partnership idea, or product range."
+          placeholder="Foot traffic, preferred placement, menu needs (e.g. nut-free)…"
         />
       </div>
 
@@ -159,11 +134,18 @@ export function ContactForm() {
           className="btn btn-dark"
           disabled={status === "submitting"}
         >
-          {status === "submitting" ? "Sending…" : "Send message"}
+          {status === "submitting" ? "Sending…" : "Request a free trial"}
         </button>
-        <p className="text-sm text-ink-soft/70">
-          Submissions go to stockpointsg@gmail.com.
-        </p>
+        <a
+          href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
+            "Hi StockPoint — I’d like to ask about a free trial for our site.",
+          )}`}
+          className="btn btn-outline"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          WhatsApp {site.whatsappDisplay}
+        </a>
       </div>
 
       {message ? (
@@ -171,9 +153,9 @@ export function ContactForm() {
           role="status"
           className={`rounded-2xl px-4 py-3 text-sm ${
             status === "success"
-              ? "bg-lagoon/10 text-lagoon-deep"
+              ? "bg-teal-soft text-royal-ink"
               : status === "unconfigured"
-                ? "bg-citrus/25 text-ink"
+                ? "bg-orange/15 text-ink"
                 : "bg-red-50 text-red-900"
           }`}
         >

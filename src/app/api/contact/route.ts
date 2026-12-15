@@ -4,9 +4,9 @@ import { site } from "@/lib/site";
 type ContactBody = {
   name?: string;
   email?: string;
-  phone?: string;
   organisation?: string;
-  segment?: string;
+  siteType?: string;
+  location?: string;
   message?: string;
 };
 
@@ -28,12 +28,12 @@ export async function POST(request: Request) {
 
   const name = asTrimmed(body.name);
   const email = asTrimmed(body.email);
-  const phone = asTrimmed(body.phone);
   const organisation = asTrimmed(body.organisation);
-  const segment = asTrimmed(body.segment);
+  const siteType = asTrimmed(body.siteType);
+  const location = asTrimmed(body.location);
   const message = asTrimmed(body.message);
 
-  if (!name || !email || !phone || !organisation || !segment || !message) {
+  if (!name || !email || !organisation || !siteType || !location || !message) {
     return NextResponse.json(
       { ok: false, error: "Please complete all required fields." },
       { status: 400 },
@@ -42,7 +42,7 @@ export async function POST(request: Request) {
 
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return NextResponse.json(
-      { ok: false, error: "Please enter a valid email address." },
+      { ok: false, error: "Please enter a valid work email." },
       { status: 400 },
     );
   }
@@ -54,8 +54,7 @@ export async function POST(request: Request) {
       {
         ok: false,
         code: "UNCONFIGURED",
-        error:
-          "Contact delivery is not configured. Set WEB3FORMS_ACCESS_KEY for stockpointsg@gmail.com.",
+        error: `Contact delivery is not configured. Set WEB3FORMS_ACCESS_KEY for ${site.email}.`,
       },
       { status: 503 },
     );
@@ -63,13 +62,13 @@ export async function POST(request: Request) {
 
   const payload = {
     access_key: accessKey,
-    subject: `[StockPoint web] ${segment} — ${organisation}`,
+    subject: `[StockPoint free trial] ${siteType} — ${organisation}`,
     from_name: "StockPoint website",
     name,
     email,
-    phone,
     organisation,
-    segment,
+    site_type: siteType,
+    location,
     message,
     replyto: email,
     to: site.email,
@@ -96,7 +95,7 @@ export async function POST(request: Request) {
           ok: false,
           error:
             result.message ??
-            "Could not deliver the message. Please email stockpointsg@gmail.com.",
+            `Could not deliver the message. Please email ${site.email}.`,
         },
         { status: 502 },
       );
@@ -107,8 +106,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         ok: false,
-        error:
-          "Could not reach the mail service. Please email stockpointsg@gmail.com.",
+        error: `Could not reach the mail service. Please email ${site.email}.`,
       },
       { status: 502 },
     );

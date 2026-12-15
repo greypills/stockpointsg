@@ -1,21 +1,30 @@
 # StockPoint website
 
-Marketing and lead-gen site for **Stockpoint Pte. Ltd.** (Singapore snack + chilled-drinks vending).
+Single-page B2B landing for **Stockpoint Pte. Ltd.** — free-trial cashless combo vending for Singapore host sites.
 
 ## Stack
 
 - Next.js 15 (App Router) + TypeScript + Tailwind CSS v4
 - Contact form → `/api/contact` → [Web3Forms](https://web3forms.com) → `stockpointsg@gmail.com`
 
-## Pages
+## Page
 
-| Route | Purpose |
-| --- | --- |
-| `/` | Brand-first home + routes into Partners / Customers / Suppliers |
-| `/partners` | Concepts, machine suppliers, location partners, gym/protein angle |
-| `/customers` | Host sites (offices, industrial, malls, schools, etc.) |
-| `/suppliers` | Drinks, snacks, distributable products |
-| `/contact` | Lead form + direct contact details |
+One landing at `/` with:
+
+Hero · How it works · Benefits · Who we serve · Sample menu · Machine · FAQ · Contact · Footer
+
+Legacy routes (`/partners`, `/customers`, `/suppliers`, `/contact`) permanently redirect into page anchors.
+
+## Brand
+
+- Mascot: `public/brand/stockpoint-mascot.jpg`
+- Palette CSS vars: `--teal`, `--royal`, `--orange` (from mascot art)
+
+## Placeholders (assets coming later)
+
+- Machine photography
+- One-page overview PDF
+- Sample menu PDF
 
 ## Local development
 
@@ -28,28 +37,13 @@ npm run dev
 
 ## Required secrets
 
-| Name | Where | Purpose |
-| --- | --- | --- |
-| `WEB3FORMS_ACCESS_KEY` | Server env (Vercel / host / Cursor app secrets) | Delivers contact form posts to Gmail via Web3Forms |
-| `NEXT_PUBLIC_SITE_URL` | Build/runtime env | Canonical URL for SEO (`sitemap.xml`, `robots.txt`, Open Graph) |
+| Name | Purpose |
+| --- | --- |
+| `WEB3FORMS_ACCESS_KEY` | Delivers contact form to `stockpointsg@gmail.com` via Web3Forms |
+| `NEXT_PUBLIC_SITE_URL` | Canonical URL for SEO / sitemap / OG |
 
-### Wiring contact → Gmail
-
-1. Create a free key at [web3forms.com](https://web3forms.com) using **stockpointsg@gmail.com**.
-2. Set `WEB3FORMS_ACCESS_KEY` in the deployment environment (never commit the value).
-3. Submit a test from `/contact` and confirm the message arrives in that inbox.
-
-Without the key, the form still validates and returns a clear “not configured” message with email/WhatsApp fallbacks.
+Create the Web3Forms key with access email **stockpointsg@gmail.com**. Never commit the value.
 
 ## Scripts
 
-- `npm run dev` — local server
-- `npm run build` — production build
-- `npm run start` — serve production build
-- `npm run lint` — ESLint
-
-## Brand notes
-
-- Public face: Branson Lee · `stockpointsg@gmail.com` · WhatsApp +65 9796 1116
-- Do not invent live partnerships; overseas gym/protein examples are cited as public analogues only
-- No warm food in current offer
+- `npm run dev` / `npm run build` / `npm run start` / `npm run lint`

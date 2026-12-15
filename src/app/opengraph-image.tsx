@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "StockPoint — Smart Vending · Singapore";
+export const alt = "StockPoint — Free vending machine placement Singapore";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -16,25 +16,25 @@ export default function OpenGraphImage() {
           justifyContent: "flex-end",
           padding: 72,
           background:
-            "linear-gradient(165deg, #06221e 0%, #0a3d37 45%, #123f48 100%)",
-          color: "#edf7f3",
+            "linear-gradient(160deg, #0b1f5c 0%, #1639a8 40%, #0e7f8f 100%)",
+          color: "#f4fbff",
           fontFamily: "sans-serif",
         }}
       >
         <div
           style={{
-            fontSize: 28,
-            letterSpacing: 6,
+            fontSize: 26,
+            letterSpacing: 5,
             textTransform: "uppercase",
-            color: "#9fe8d6",
-            marginBottom: 24,
+            color: "#1ec8c8",
+            marginBottom: 20,
           }}
         >
           Smart Vending · Singapore
         </div>
         <div
           style={{
-            fontSize: 96,
+            fontSize: 92,
             fontWeight: 800,
             letterSpacing: -2,
             lineHeight: 0.95,
@@ -44,14 +44,14 @@ export default function OpenGraphImage() {
         </div>
         <div
           style={{
-            marginTop: 28,
-            fontSize: 30,
+            marginTop: 24,
+            fontSize: 28,
             maxWidth: 780,
-            color: "rgba(237,247,243,0.8)",
+            color: "rgba(244,251,255,0.82)",
             lineHeight: 1.35,
           }}
         >
-          Curated snacks &amp; chilled drinks for Singapore hosts
+          Free-trial cashless snacks &amp; chilled drinks for host sites
         </div>
       </div>
     ),

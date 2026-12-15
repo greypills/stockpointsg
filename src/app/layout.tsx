@@ -20,35 +20,42 @@ const sora = Sora({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — Smart Vending Singapore`,
+    default: `${site.name} — Free vending machine placement Singapore`,
     template: `%s · ${site.name}`,
   },
   description: site.description,
   applicationName: site.name,
   keywords: [
     "vending machine Singapore",
-    "snack vending Singapore",
-    "chilled drinks vending",
+    "free vending machine placement",
     "office vending Singapore",
     "school vending machine",
     "cashless vending Singapore",
     "StockPoint",
     "Stockpoint Pte Ltd",
   ],
-  authors: [{ name: site.contactName, url: site.url }],
   creator: site.legalName,
   openGraph: {
     type: "website",
     locale: "en_SG",
     url: site.url,
     siteName: site.name,
-    title: `${site.name} — Smart Vending · Singapore`,
+    title: `${site.name} — Free vending placement · Singapore`,
     description: site.description,
+    images: [
+      {
+        url: "/brand/stockpoint-mascot.jpg",
+        width: 1024,
+        height: 1024,
+        alt: "StockPoint mascot",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} — Smart Vending · Singapore`,
+    title: `${site.name} — Free vending placement · Singapore`,
     description: site.description,
+    images: ["/brand/stockpoint-mascot.jpg"],
   },
   robots: {
     index: true,
@@ -57,10 +64,14 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
+  icons: {
+    icon: "/brand/stockpoint-mascot.jpg",
+    apple: "/brand/stockpoint-mascot.jpg",
+  },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a3d37",
+  themeColor: "#1e4fd6",
   width: "device-width",
   initialScale: 1,
 };
