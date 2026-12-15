@@ -36,18 +36,26 @@ Legacy routes (`/partners`, `/customers`, `/suppliers`, `/contact`) permanently 
 ```bash
 npm install
 cp .env.example .env.local
-# set WEB3FORMS_ACCESS_KEY (optional for UI; required for live delivery)
 npm run dev
 ```
 
+Put secrets only in **`.env.local`** (gitignored). Restart `npm run dev` after editing env.
+
 ## Required secrets
 
-| Name | Purpose |
-| --- | --- |
-| `WEB3FORMS_ACCESS_KEY` | Delivers contact form to `stockpointsg@gmail.com` via Web3Forms |
-| `NEXT_PUBLIC_SITE_URL` | Canonical URL for SEO / sitemap / OG |
+| Name | Where | Purpose |
+| --- | --- | --- |
+| `WEB3FORMS_ACCESS_KEY` | Server env only (`.env.local` locally; host/CI secrets in deploy). Read by `/api/contact` via `process.env` — never `NEXT_PUBLIC_*`. | Delivers contact form to `stockpointsg@gmail.com` via Web3Forms |
+| `NEXT_PUBLIC_SITE_URL` | Build/runtime env | Canonical URL for SEO / sitemap / OG |
 
-Create the Web3Forms key with access email **stockpointsg@gmail.com**. Never commit the value.
+### Setting `WEB3FORMS_ACCESS_KEY`
+
+1. Create a key at [web3forms.com](https://web3forms.com) with access email **stockpointsg@gmail.com**.
+2. Local: add to `.env.local` as `WEB3FORMS_ACCESS_KEY=…` (see `.env.example`).
+3. Production: set the same name in the host’s secret store (Vercel / Cursor app secrets / etc.).
+4. **Never** commit the value, paste it into source, or prefix it with `NEXT_PUBLIC_`.
+
+`.gitignore` ignores `.env*` and allows only `.env.example` (empty placeholder). Without the key, `/api/contact` returns `503` + `UNCONFIGURED` and the UI falls back to WhatsApp/email.
 
 ## Scripts
 
