@@ -10,6 +10,18 @@ export const site = {
   whatsappDisplay: "9796 1116",
   uen: "202650508C",
   launchNote: "First machine arriving late January 2027",
+  docs: {
+    overview: {
+      href: "/docs/Stockpoint_One_Page_Overview.pdf",
+      label: "Download one-page overview",
+      filename: "Stockpoint_One_Page_Overview.pdf",
+    },
+    menu: {
+      href: "/docs/Stockpoint_Menu_Preview.pdf",
+      label: "Download sample menu",
+      filename: "Stockpoint_Menu_Preview.pdf",
+    },
+  },
 } as const;
 
 export const nav = [

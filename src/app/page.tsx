@@ -49,8 +49,19 @@ export default function HomePage() {
                 <a href="#contact" className="btn btn-primary">
                   Request a free trial
                 </a>
-                <a href="#assets" className="btn btn-ghost">
-                  Overview &amp; menu
+                <a
+                  href={site.docs.overview.href}
+                  className="btn btn-ghost"
+                  download={site.docs.overview.filename}
+                >
+                  Download overview
+                </a>
+                <a
+                  href={site.docs.menu.href}
+                  className="btn btn-ghost"
+                  download={site.docs.menu.filename}
+                >
+                  Download menu
                 </a>
               </div>
               <p className="rise rise-delay-3 mt-5 text-sm text-foam/65">
@@ -243,7 +254,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Downloads placeholders */}
+      {/* Downloads */}
       <section id="assets" className="border-y border-royal/10 bg-mist/40 py-12">
         <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 md:flex-row md:items-center md:justify-between md:px-8">
           <div>
@@ -251,20 +262,25 @@ export default function HomePage() {
               Overview &amp; sample menu
             </h2>
             <p className="mt-2 text-sm text-ink-soft/75 md:text-base">
-              One-pager and menu PDFs will land here — placeholders for now.
+              Shareable PDFs for facility managers — company overview and a
+              sample menu preview.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <span className="placeholder-box !min-h-0 !flex-row !gap-2 !rounded-full !px-5 !py-3">
-              <strong className="!normal-case !tracking-normal">
-                PDF · One-page overview
-              </strong>
-            </span>
-            <span className="placeholder-box !min-h-0 !flex-row !gap-2 !rounded-full !px-5 !py-3">
-              <strong className="!normal-case !tracking-normal">
-                PDF · Sample menu
-              </strong>
-            </span>
+            <a
+              href={site.docs.overview.href}
+              className="btn btn-dark"
+              download={site.docs.overview.filename}
+            >
+              {site.docs.overview.label}
+            </a>
+            <a
+              href={site.docs.menu.href}
+              className="btn btn-outline"
+              download={site.docs.menu.filename}
+            >
+              {site.docs.menu.label}
+            </a>
           </div>
         </div>
       </section>

@@ -20,11 +20,16 @@ Legacy routes (`/partners`, `/customers`, `/suppliers`, `/contact`) permanently 
 - Mascot: `public/brand/stockpoint-mascot.jpg`
 - Palette CSS vars: `--teal`, `--royal`, `--orange` (from mascot art)
 
-## Placeholders (assets coming later)
+## Downloads
 
-- Machine photography
-- One-page overview PDF
-- Sample menu PDF
+| File | Public path |
+| --- | --- |
+| One-page overview | `/docs/Stockpoint_One_Page_Overview.pdf` |
+| Sample menu | `/docs/Stockpoint_Menu_Preview.pdf` |
+
+## Still placeholder
+
+- Machine photography (mascot used as brand stand-in)
 
 ## Local development
 
