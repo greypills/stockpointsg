@@ -15,6 +15,9 @@ const eslintConfig = [
     ignores: [
       "node_modules/**",
       ".next/**",
+      ".cloudflare/**",
+      ".vinext/**",
+      "dist/**",
       "out/**",
       "build/**",
       "next-env.d.ts",

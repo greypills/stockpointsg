@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Sora, Syne } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { site } from "@/lib/site";
+import { faqs, site } from "@/lib/site";
 import "./globals.css";
 
 const syne = Syne({
@@ -120,6 +120,18 @@ const jsonLd = {
       publisher: { "@id": `${site.url}/#organization` },
       inLanguage: "en-SG",
     },
+    {
+      "@type": "FAQPage",
+      "@id": `${site.url}/#faq`,
+      mainEntity: faqs.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.a,
+        },
+      })),
+    },
   ],
 };
 
@@ -143,7 +155,9 @@ export default function RootLayout({
         />
         <div className="site-shell">
           <Header />
-          <main className="site-main">{children}</main>
+          <main id="main-content" className="site-main">
+            {children}
+          </main>
           <Footer />
         </div>
       </body>
