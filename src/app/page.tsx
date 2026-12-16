@@ -34,7 +34,7 @@ export default function HomePage() {
             <p className="rise text-sm font-semibold uppercase tracking-[0.2em] text-teal-soft/90">
               {site.tagline}
             </p>
-            <h1 className="rise rise-delay-1 font-display mt-3 max-w-full text-[clamp(1.55rem,min(9.2vw,calc((100vw-2.5rem)/6.5)),6.25rem)] font-extrabold leading-[0.9] tracking-tight whitespace-nowrap">
+            <h1 className="rise rise-delay-1 font-display mt-3 max-w-full text-[clamp(1.4rem,min(8vw,calc((100vw-2.5rem)/11.3)),5.75rem)] font-extrabold leading-[0.9] tracking-tight whitespace-nowrap">
               STOCKPOINT
             </h1>
           </div>
