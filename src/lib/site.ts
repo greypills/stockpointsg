@@ -1,15 +1,20 @@
+const rawSiteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://stockpoint.sg"
+).replace(/\/+$/, "");
+
 export const site = {
   name: "StockPoint",
   legalName: "Stockpoint Pte. Ltd.",
   tagline: "Smart Vending · Singapore",
   description:
     "Free trial vending machine placement in Singapore — modern cashless snacks and chilled drinks for offices, schools, gyms, dorms, and industrial sites. Fully managed by a local team.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://stockpoint.sg",
+  url: rawSiteUrl,
   email: "stockpointsg@gmail.com",
   whatsapp: "6597961116",
-  whatsappDisplay: "9796 1116",
-  uen: "202650508C",
-  launchNote: "First machine arriving late January 2027",
+  whatsappDisplay: "+65 9796 1116",
+  whatsappShort: "9796 1116",
+  defaultWhatsAppMessage:
+    "Hi StockPoint — I’d like to ask about a free trial for our site.",
   docs: {
     overview: {
       href: "/docs/Stockpoint_One_Page_Overview.pdf",
@@ -24,6 +29,10 @@ export const site = {
   },
 } as const;
 
+export function whatsappHref(message: string = site.defaultWhatsAppMessage) {
+  return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
+}
+
 export const nav = [
   { href: "#how-it-works", label: "How it works" },
   { href: "#benefits", label: "Benefits" },
@@ -31,6 +40,13 @@ export const nav = [
   { href: "#menu", label: "Menu" },
   { href: "#faq", label: "FAQ" },
   { href: "#contact", label: "Contact" },
+] as const;
+
+export const highlights = [
+  { value: "$0", label: "Setup & trial cost" },
+  { value: "6-tray", label: "Snacks + chilled drinks" },
+  { value: "13A", label: "Standard power point" },
+  { value: "100%", label: "Cashless — cards, PayNow & wallets" },
 ] as const;
 
 export const siteTypes = [
@@ -43,45 +59,85 @@ export const siteTypes = [
   { value: "other", label: "Other" },
 ] as const;
 
-export const segments = [
+export type SiteTypeValue = (typeof siteTypes)[number]["value"];
+
+export function getSiteTypeLabel(value: string): string | undefined {
+  return siteTypes.find((item) => item.value === value)?.label;
+}
+
+export const segments: ReadonlyArray<{
+  siteType: SiteTypeValue;
+  title: string;
+  copy: string;
+}> = [
   {
+    siteType: "sports-leisure-gym",
     title: "Sports, leisure & gyms",
     copy: "Studios, bouldering halls, and training venues that want recovery snacks and chilled drinks on site.",
   },
   {
+    siteType: "hotel-coliving",
     title: "Hotels & co-living",
     copy: "Serviced residences and hospitality floors where guests need convenient, cashless options around the clock.",
   },
   {
+    siteType: "school",
     title: "Schools & campuses",
     copy: "International schools, JCs, ITEs, polys, unis, and private education — including nut-free menus when required.",
   },
   {
+    siteType: "dorm-hostel",
     title: "Dorms & hostels",
     copy: "Resident amenities that stay stocked without adding work for your operations team.",
   },
   {
+    siteType: "office-business-park",
     title: "Offices & business parks",
     copy: "CBD floors and campus workplaces where late meetings and early starts still need something nearby.",
   },
   {
+    siteType: "industrial-logistics",
     title: "Industrial & logistics",
     copy: "Warehouses, hubs, and new developments with shift patterns that need reliable break-area access.",
   },
-] as const;
+];
 
 export const menuCategories = {
   snacks: [
-    "Healthier bites & less-sugar options",
-    "Local favourites",
-    "Protein & energy bars",
-    "Everyday classics",
+    {
+      name: "Healthier bites & less-sugar options",
+      detail: "Baked chips, nuts/seeds (or nut-free alternatives), and lighter picks",
+    },
+    {
+      name: "Local favourites",
+      detail: "Familiar Singapore snacks that move consistently all week",
+    },
+    {
+      name: "Protein & energy bars",
+      detail: "Post-workout and afternoon pick-me-ups for gyms and offices",
+    },
+    {
+      name: "Everyday classics",
+      detail: "Crisps, biscuits, and savoury bites people reach for between meetings",
+    },
   ],
   drinks: [
-    "Chilled soft drinks & waters",
-    "Less-sugar & functional drinks",
-    "Coffee & ready-to-drink options",
-    "Electrolytes & recovery",
+    {
+      name: "Chilled soft drinks & waters",
+      detail: "Still, sparkling, and classic cans kept cold 24/7",
+    },
+    {
+      name: "Less-sugar & functional drinks",
+      detail: "Healthier-choice teas, botanical drinks, and low-sugar refreshers",
+    },
+    {
+      name: "Coffee & ready-to-drink options",
+      detail: "Chilled cans and bottles for early starts and late shifts",
+    },
+    {
+      name: "Electrolytes & recovery",
+      detail: "Isotonic and hydration drinks tailored for studios and sports sites",
+    },
   ],
 } as const;
 
