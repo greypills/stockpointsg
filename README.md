@@ -5,6 +5,7 @@ Single-page B2B landing for **Stockpoint Pte. Ltd.** — free-trial cashless com
 ## Stack
 
 - Next.js 15 (App Router) + TypeScript + Tailwind CSS v4
+- Also runnable on Cloudflare Workers via [vinext](https://github.com/cloudflare/vinext) (`vite` + `@vinext/cloudflare`)
 - Contact form → `/api/contact` → [Web3Forms](https://web3forms.com) → `stockpointsg@gmail.com`
 
 ## Page
@@ -52,11 +53,24 @@ Put secrets only in **`.env.local`** (gitignored). Restart `npm run dev` after e
 
 1. Create a key at [web3forms.com](https://web3forms.com) with access email **stockpointsg@gmail.com**.
 2. Local: add to `.env.local` as `WEB3FORMS_ACCESS_KEY=…` (see `.env.example`).
-3. Production: set the same name in the host’s secret store (Vercel / Cursor app secrets / etc.).
+3. Production (Workers): set a Worker secret named `WEB3FORMS_ACCESS_KEY` (dashboard or `npx cf workers secrets update`).
 4. **Never** commit the value, paste it into source, or prefix it with `NEXT_PUBLIC_`.
 
 `.gitignore` ignores `.env*` and allows only `.env.example` (empty placeholder). Without the key, `/api/contact` returns `503` + `UNCONFIGURED` and the UI falls back to WhatsApp/email.
 
+## Cloudflare Workers (vinext)
+
+```bash
+npm install
+npx cf auth login
+npm run deploy:vinext
+```
+
+Config: `vite.config.ts`, `cloudflare.config.ts` (Worker name `stockpoint-website`).  
+Dev/preview: `npm run dev:vinext` / `npm run build:vinext` / `npm run start:vinext`.  
+Classic Next.js scripts (`dev` / `build` / `start`) still work.
+
 ## Scripts
 
 - `npm run dev` / `npm run build` / `npm run start` / `npm run lint`
+- `npm run dev:vinext` / `npm run build:vinext` / `npm run start:vinext` / `npm run deploy:vinext`
