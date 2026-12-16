@@ -175,6 +175,29 @@ a {
   animation: float-soft 4.5s ease-in-out infinite alternate;
 }
 
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.reveal-on-scroll {
+  animation: reveal-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-timeline: view();
+  animation-range: entry 0% entry 35%;
+}
+
+@supports not (animation-timeline: view()) {
+  .reveal-on-scroll {
+    animation: reveal-up 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -230,43 +253,6 @@ a {
 
 .btn-outline:hover {
   background: rgba(30, 79, 214, 0.06);
-}
-
-.placeholder-box {
-  border: 1.5px dashed color-mix(in srgb, var(--royal) 35%, white);
-  background:
-    repeating-linear-gradient(
-      -45deg,
-      transparent,
-      transparent 10px,
-      rgba(30, 79, 214, 0.04) 10px,
-      rgba(30, 79, 214, 0.04) 20px
-    ),
-    rgba(255, 255, 255, 0.6);
-  color: var(--ink-soft);
-  border-radius: 1.25rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  gap: 0.4rem;
-  padding: 1.5rem;
-}
-
-.placeholder-box strong {
-  font-family: var(--font-syne), "Syne", sans-serif;
-  font-size: 0.9rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--royal);
-}
-
-.placeholder-box span {
-  font-size: 0.85rem;
-  max-width: 18rem;
-  line-height: 1.45;
-  opacity: 0.8;
 }
 
 .field {
@@ -325,7 +311,8 @@ a {
   .atmosphere::before,
   .atmosphere::after,
   .rise,
-  .mascot-float {
+  .mascot-float,
+  .reveal-on-scroll {
     animation: none !important;
   }
 

@@ -12,7 +12,7 @@ Single-page B2B landing for **Stockpoint Pte. Ltd.** — free-trial cashless com
 
 One landing at `/` with:
 
-Hero · How it works · Benefits · Who we serve · Sample menu · Machine · FAQ · Contact · Footer
+Hero · How it works · Benefits · Who we serve · Sample menu · PDF assets · FAQ · Contact · Footer
 
 Legacy routes (`/partners`, `/customers`, `/suppliers`, `/contact`) permanently redirect into page anchors.
 
@@ -27,10 +27,6 @@ Legacy routes (`/partners`, `/customers`, `/suppliers`, `/contact`) permanently 
 | --- | --- |
 | One-page overview | `/docs/Stockpoint_One_Page_Overview.pdf` |
 | Sample menu | `/docs/Stockpoint_Menu_Preview.pdf` |
-
-## Still placeholder
-
-- Machine photography (mascot used as brand stand-in)
 
 ## Local development
 
