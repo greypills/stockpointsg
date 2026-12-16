@@ -24,7 +24,7 @@ export function Header() {
             className="h-10 w-10 rounded-xl object-cover shadow-sm ring-1 ring-white/20"
             priority
           />
-          <span className="font-display text-lg font-extrabold tracking-tight md:text-xl">
+          <span className="font-display hidden text-lg font-extrabold tracking-tight min-[400px]:inline md:text-xl">
             {site.name}
           </span>
         </Link>

@@ -29,49 +29,54 @@ export default function HomePage() {
     <div id="top">
       {/* 1. Hero */}
       <section className="atmosphere relative min-h-[min(100svh,920px)]">
-        <div className="mx-auto grid min-h-[min(100svh,920px)] max-w-6xl grid-cols-1 items-center gap-6 px-5 pb-10 pt-8 md:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] md:gap-4 md:px-8 md:pb-12 md:pt-6">
-          <div className="relative z-10 order-2 min-w-0 md:order-1">
+        <div className="mx-auto flex min-h-[min(100svh,920px)] max-w-6xl flex-col justify-center gap-6 px-5 pb-10 pt-8 md:gap-8 md:px-8 md:pb-12 md:pt-6">
+          <div className="relative z-10 min-w-0">
             <p className="rise text-sm font-semibold uppercase tracking-[0.2em] text-teal-soft/90">
               {site.tagline}
             </p>
-            <h1 className="rise rise-delay-1 font-display mt-3 max-w-full text-[clamp(2.15rem,11vw,6.25rem)] font-extrabold leading-[0.9] tracking-tight break-words">
+            <h1 className="rise rise-delay-1 font-display mt-3 max-w-full text-[clamp(1.55rem,min(9.2vw,calc((100vw-2.5rem)/6.5)),6.25rem)] font-extrabold leading-[0.9] tracking-tight whitespace-nowrap">
               STOCKPOINT
             </h1>
-            <p className="rise rise-delay-2 mt-6 max-w-xl text-lg leading-relaxed text-foam/85 md:text-xl">
-              Free-trial cashless snacks &amp; chilled drinks for Singapore host
-              sites — installed, stocked, and managed by a local partner.
-            </p>
-            <div className="rise rise-delay-3 mt-8 flex flex-wrap items-center gap-3">
-              <a href="#contact" className="btn btn-primary">
-                Request a free trial
-              </a>
-              <a
-                href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
-                  "Hi StockPoint — I’d like to ask about a free trial for our site.",
-                )}`}
-                className="btn btn-ghost"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                WhatsApp
-              </a>
-            </div>
-            <p className="rise rise-delay-3 mt-5 text-sm text-foam/65">
-              {site.launchNote}
-            </p>
           </div>
 
-          <div className="order-1 relative flex justify-center md:order-2 md:justify-end md:self-stretch">
-            <div className="mascot-float relative -mx-2 aspect-square w-[min(96vw,520px)] shrink-0 md:absolute md:inset-y-0 md:right-[-6%] md:mx-0 md:aspect-auto md:h-full md:w-[min(54vw,620px)] lg:right-[-10%]">
-              <Image
-                src="/brand/stockpoint-mascot.jpg"
-                alt="StockPoint mascot — friendly cashless combo vending machine"
-                width={1024}
-                height={1024}
-                priority
-                sizes="(max-width: 768px) 96vw, 620px"
-                className="h-full w-full object-contain drop-shadow-[0_30px_60px_rgba(11,31,92,0.45)]"
-              />
+          <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] md:gap-4">
+            <div className="order-2 relative z-10 min-w-0 md:order-1">
+              <p className="rise rise-delay-2 max-w-xl text-lg leading-relaxed text-foam/85 md:text-xl">
+                Free-trial cashless snacks &amp; chilled drinks for Singapore
+                host sites — installed, stocked, and managed by a local partner.
+              </p>
+              <div className="rise rise-delay-3 mt-8 flex flex-wrap items-center gap-3">
+                <a href="#contact" className="btn btn-primary">
+                  Request a free trial
+                </a>
+                <a
+                  href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
+                    "Hi StockPoint — I’d like to ask about a free trial for our site.",
+                  )}`}
+                  className="btn btn-ghost"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  WhatsApp
+                </a>
+              </div>
+              <p className="rise rise-delay-3 mt-5 text-sm text-foam/65">
+                {site.launchNote}
+              </p>
+            </div>
+
+            <div className="order-1 relative flex justify-center md:order-2 md:justify-end md:self-stretch md:min-h-[420px]">
+              <div className="mascot-float relative -mx-2 aspect-square w-[min(96vw,520px)] shrink-0 md:absolute md:inset-y-0 md:right-[-6%] md:mx-0 md:aspect-auto md:h-full md:w-[min(54vw,620px)] lg:right-[-10%]">
+                <Image
+                  src="/brand/stockpoint-mascot.jpg"
+                  alt="StockPoint mascot — friendly cashless combo vending machine"
+                  width={1024}
+                  height={1024}
+                  priority
+                  sizes="(max-width: 768px) 96vw, 620px"
+                  className="h-full w-full object-contain drop-shadow-[0_30px_60px_rgba(11,31,92,0.45)]"
+                />
+              </div>
             </div>
           </div>
         </div>
