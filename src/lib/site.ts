@@ -13,8 +13,6 @@ export const site = {
   whatsapp: "6597961116",
   whatsappDisplay: "+65 9796 1116",
   whatsappShort: "9796 1116",
-  uen: "202650508C",
-  launchNote: "First machine arriving late January 2027",
   defaultWhatsAppMessage:
     "Hi StockPoint — I’d like to ask about a free trial for our site.",
   docs: {

@@ -85,11 +85,6 @@ const jsonLd = {
         name: "Singapore",
       },
       sameAs: [`https://wa.me/${site.whatsapp}`],
-      identifier: {
-        "@type": "PropertyValue",
-        name: "UEN",
-        value: site.uen,
-      },
       contactPoint: [
         {
           "@type": "ContactPoint",

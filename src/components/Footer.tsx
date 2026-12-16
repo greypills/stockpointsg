@@ -18,7 +18,6 @@ export function Footer() {
               {site.legalName}
             </p>
             <p className="mt-1.5 text-sm text-foam/65">{site.tagline}</p>
-            <p className="mt-1 text-xs text-foam/50">UEN {site.uen}</p>
           </div>
         </div>
 

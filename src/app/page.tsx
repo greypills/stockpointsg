@@ -63,7 +63,7 @@ export default function HomePage() {
             </div>
 
             <p className="rise rise-delay-3 mt-4 text-sm text-foam/70">
-              {site.launchNote} · {site.legalName} (UEN {site.uen})
+              {site.legalName} · Singapore
             </p>
           </div>
 
@@ -384,12 +384,8 @@ export default function HomePage() {
                 <dd className="font-medium text-ink">{site.legalName}</dd>
               </div>
               <div className="flex justify-between gap-4">
-                <dt className="text-ink-soft/70">Singapore UEN</dt>
-                <dd className="font-medium text-ink">{site.uen}</dd>
-              </div>
-              <div className="flex justify-between gap-4">
-                <dt className="text-ink-soft/70">Timeline</dt>
-                <dd className="font-medium text-ink">{site.launchNote}</dd>
+                <dt className="text-ink-soft/70">Location</dt>
+                <dd className="font-medium text-ink">Singapore</dd>
               </div>
             </dl>
           </div>
