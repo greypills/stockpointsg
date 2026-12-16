@@ -29,58 +29,49 @@ export default function HomePage() {
     <div id="top">
       {/* 1. Hero */}
       <section className="atmosphere relative min-h-[min(100svh,920px)]">
-        <div className="mx-auto flex min-h-[min(100svh,920px)] max-w-6xl flex-col justify-center gap-8 px-5 pb-12 pt-10 md:gap-10 md:px-8 md:pb-16 md:pt-8">
-          <div>
+        <div className="mx-auto grid min-h-[min(100svh,920px)] max-w-6xl grid-cols-1 items-center gap-6 px-5 pb-10 pt-8 md:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] md:gap-4 md:px-8 md:pb-12 md:pt-6">
+          <div className="relative z-10 order-2 min-w-0 md:order-1">
             <p className="rise text-sm font-semibold uppercase tracking-[0.2em] text-teal-soft/90">
               {site.tagline}
             </p>
-            <h1 className="rise rise-delay-1 font-display mt-3 whitespace-nowrap text-[clamp(1.85rem,7.2vw,6.25rem)] font-extrabold leading-[0.9] tracking-tight">
+            <h1 className="rise rise-delay-1 font-display mt-3 max-w-full text-[clamp(2.15rem,11vw,6.25rem)] font-extrabold leading-[0.9] tracking-tight break-words">
               STOCKPOINT
             </h1>
+            <p className="rise rise-delay-2 mt-6 max-w-xl text-lg leading-relaxed text-foam/85 md:text-xl">
+              Free-trial cashless snacks &amp; chilled drinks for Singapore host
+              sites — installed, stocked, and managed by a local partner.
+            </p>
+            <div className="rise rise-delay-3 mt-8 flex flex-wrap items-center gap-3">
+              <a href="#contact" className="btn btn-primary">
+                Request a free trial
+              </a>
+              <a
+                href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
+                  "Hi StockPoint — I’d like to ask about a free trial for our site.",
+                )}`}
+                className="btn btn-ghost"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp
+              </a>
+            </div>
+            <p className="rise rise-delay-3 mt-5 text-sm text-foam/65">
+              {site.launchNote}
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,auto)] md:gap-12">
-            <div className="order-2 min-w-0 md:order-1">
-              <p className="rise rise-delay-2 max-w-xl text-lg leading-relaxed text-foam/85 md:text-xl">
-                Free-trial cashless snacks &amp; chilled drinks for Singapore
-                host sites — installed, stocked, and managed by a local partner.
-              </p>
-              <div className="rise rise-delay-3 mt-8 flex flex-wrap gap-3">
-                <a href="#contact" className="btn btn-primary">
-                  Request a free trial
-                </a>
-                <a
-                  href={site.docs.overview.href}
-                  className="btn btn-ghost"
-                  download={site.docs.overview.filename}
-                >
-                  Download overview
-                </a>
-                <a
-                  href={site.docs.menu.href}
-                  className="btn btn-ghost"
-                  download={site.docs.menu.filename}
-                >
-                  Download menu
-                </a>
-              </div>
-              <p className="rise rise-delay-3 mt-5 text-sm text-foam/65">
-                {site.launchNote}
-              </p>
-            </div>
-
-            <div className="order-1 flex justify-center md:order-2 md:justify-end">
-              <div className="mascot-float relative aspect-square w-[min(82vw,380px)] shrink-0 md:w-[min(38vw,460px)]">
-                <Image
-                  src="/brand/stockpoint-mascot.jpg"
-                  alt="StockPoint mascot — friendly cashless combo vending machine"
-                  width={1024}
-                  height={1024}
-                  priority
-                  sizes="(max-width: 768px) 82vw, 460px"
-                  className="h-full w-full object-contain drop-shadow-[0_30px_60px_rgba(11,31,92,0.45)]"
-                />
-              </div>
+          <div className="order-1 relative flex justify-center md:order-2 md:justify-end md:self-stretch">
+            <div className="mascot-float relative -mx-2 aspect-square w-[min(96vw,520px)] shrink-0 md:absolute md:inset-y-0 md:right-[-6%] md:mx-0 md:aspect-auto md:h-full md:w-[min(54vw,620px)] lg:right-[-10%]">
+              <Image
+                src="/brand/stockpoint-mascot.jpg"
+                alt="StockPoint mascot — friendly cashless combo vending machine"
+                width={1024}
+                height={1024}
+                priority
+                sizes="(max-width: 768px) 96vw, 620px"
+                className="h-full w-full object-contain drop-shadow-[0_30px_60px_rgba(11,31,92,0.45)]"
+              />
             </div>
           </div>
         </div>
@@ -88,7 +79,7 @@ export default function HomePage() {
 
       {/* 2. How it works */}
       <section id="how-it-works" className="section-pad bg-foam">
-        <div className="mx-auto max-w-6xl px-5 md:px-8">
+        <div className="reveal-on-scroll mx-auto max-w-6xl px-5 md:px-8">
           <h2 className="font-display text-3xl font-bold tracking-tight text-ink md:text-4xl">
             How it works
           </h2>
@@ -147,13 +138,10 @@ export default function HomePage() {
             Built for facility, estate, leasing, and admin managers across
             Singapore.
           </p>
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {segments.map((item) => (
-              <article
-                key={item.title}
-                className="rounded-[1.35rem] bg-gradient-to-br from-teal-soft/80 to-white px-5 py-6 ring-1 ring-royal/10"
-              >
-                <h3 className="font-display text-lg font-bold text-royal-ink">
+              <article key={item.title} className="border-t border-royal/15 pt-5">
+                <h3 className="font-display text-lg font-bold text-ink">
                   {item.title}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-ink-soft/75">
@@ -210,50 +198,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6. Machine */}
-      <section id="machine" className="section-pad bg-foam">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 md:grid-cols-2 md:px-8">
-          <div className="placeholder-box min-h-[280px] md:min-h-[340px]">
-            <strong>Placeholder · machine photo</strong>
-            <span>
-              Real 6-tray combo unit photography coming soon. Until then, meet
-              the brand mascot above.
-            </span>
-            <Image
-              src="/brand/stockpoint-mascot.jpg"
-              alt=""
-              width={160}
-              height={160}
-              className="mt-2 h-28 w-28 rounded-2xl object-cover opacity-90"
-            />
-          </div>
-          <div>
-            <h2 className="font-display text-3xl font-bold tracking-tight text-ink md:text-4xl">
-              The machine
-            </h2>
-            <ul className="mt-6 space-y-4 text-base leading-relaxed text-ink-soft/80">
-              <li>
-                <span className="font-semibold text-ink">6-tray combo</span> —
-                snacks and chilled drinks in one footprint
-              </li>
-              <li>
-                <span className="font-semibold text-ink">Cashless</span> — cards,
-                mobile wallets, and QR
-              </li>
-              <li>
-                <span className="font-semibold text-ink">Host needs</span> — space
-                for the unit + a standard 13A power point
-              </li>
-              <li>
-                <span className="font-semibold text-ink">We handle</span> —
-                install, stock, restock, maintenance, and utilities for the
-                machine on the free trial
-              </li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
       {/* Downloads */}
       <section id="assets" className="border-y border-royal/10 bg-mist/40 py-12">
         <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 md:flex-row md:items-center md:justify-between md:px-8">
@@ -285,7 +229,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 7. FAQ */}
+      {/* 6. FAQ */}
       <section id="faq" className="section-pad bg-foam">
         <div className="mx-auto max-w-3xl px-5 md:px-8">
           <h2 className="font-display text-3xl font-bold tracking-tight text-ink md:text-4xl">
@@ -311,9 +255,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 8. Contact */}
+      {/* 7. Contact */}
       <section id="contact" className="section-pad bg-mist/45">
-        <div className="mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-[0.9fr_1.1fr] md:px-8">
+        <div className="reveal-on-scroll mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-[0.9fr_1.1fr] md:px-8">
           <div>
             <h2 className="font-display text-3xl font-bold tracking-tight text-ink md:text-4xl">
               Request a free trial
@@ -333,7 +277,7 @@ export default function HomePage() {
               WhatsApp {site.whatsappDisplay}
             </a>
           </div>
-          <div className="rounded-[1.75rem] border border-royal/10 bg-white/80 p-6 shadow-[0_20px_50px_rgba(11,22,51,0.06)] md:p-8">
+          <div className="rounded-xl border border-royal/10 bg-white/90 p-6 md:p-8">
             <ContactForm />
           </div>
         </div>

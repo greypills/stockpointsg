@@ -88,7 +88,7 @@ export const menuCategories = {
 export const faqs = [
   {
     q: "What does it cost my site?",
-    a: "The free trial covers install, stocking, restocking, maintenance, and utilities for the machine. After the trial, we can continue with a simple revenue-share option if the site is a fit — we’ll walk through that together. No setup fee for qualifying hosts.",
+    a: "The free trial covers install, stocking, restocking, maintenance, and utilities for the machine — zero setup cost for qualifying hosts. After the trial, if the site is a fit, we can continue with a simple optional revenue-share arrangement so your organisation can share in sales. We’ll walk through that together.",
   },
   {
     q: "How much space and power do we need?",
@@ -145,8 +145,8 @@ export const benefits = [
     copy: "Range agreed with you, then tuned from sales and feedback — including special menus when needed.",
   },
   {
-    title: "Simple revenue-share option",
-    copy: "If you want the site to share in sales after the trial, we keep the commercial conversation straightforward.",
+    title: "Optional revenue share",
+    copy: "After a successful trial, your organisation can share in sales if you want — an optional partnership path we walk through together.",
   },
   {
     title: "Responsive local SG team",

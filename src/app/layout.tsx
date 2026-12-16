@@ -42,20 +42,11 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: `${site.name} — Free vending placement · Singapore`,
     description: site.description,
-    images: [
-      {
-        url: "/brand/stockpoint-mascot.jpg",
-        width: 1024,
-        height: 1024,
-        alt: "StockPoint mascot",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${site.name} — Free vending placement · Singapore`,
     description: site.description,
-    images: ["/brand/stockpoint-mascot.jpg"],
   },
   robots: {
     index: true,
@@ -68,6 +59,68 @@ export const metadata: Metadata = {
     icon: "/brand/stockpoint-mascot.jpg",
     apple: "/brand/stockpoint-mascot.jpg",
   },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["Organization", "LocalBusiness"],
+      "@id": `${site.url}/#organization`,
+      name: site.name,
+      legalName: site.legalName,
+      url: site.url,
+      email: site.email,
+      telephone: `+${site.whatsapp}`,
+      image: `${site.url}/brand/stockpoint-mascot.jpg`,
+      logo: `${site.url}/brand/stockpoint-mascot.jpg`,
+      description: site.description,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Singapore",
+        addressCountry: "SG",
+      },
+      areaServed: {
+        "@type": "Country",
+        name: "Singapore",
+      },
+      sameAs: [`https://wa.me/${site.whatsapp}`],
+      identifier: {
+        "@type": "PropertyValue",
+        name: "UEN",
+        value: site.uen,
+      },
+      contactPoint: [
+        {
+          "@type": "ContactPoint",
+          contactType: "sales",
+          email: site.email,
+          telephone: `+${site.whatsapp}`,
+          availableLanguage: ["English"],
+          areaServed: "SG",
+        },
+      ],
+      makesOffer: {
+        "@type": "Offer",
+        name: "Free trial vending machine placement",
+        description:
+          "Free-trial cashless combo vending for Singapore host sites — install, stock, restock, and maintenance included.",
+        price: "0",
+        priceCurrency: "SGD",
+        availability: "https://schema.org/InStock",
+        areaServed: "SG",
+      },
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${site.url}/#website`,
+      url: site.url,
+      name: site.name,
+      description: site.description,
+      publisher: { "@id": `${site.url}/#organization` },
+      inLanguage: "en-SG",
+    },
+  ],
 };
 
 export const viewport: Viewport = {
@@ -84,6 +137,10 @@ export default function RootLayout({
   return (
     <html lang="en-SG">
       <body className={`${syne.variable} ${sora.variable} antialiased`}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <div className="site-shell">
           <Header />
           <main className="site-main">{children}</main>
