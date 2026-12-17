@@ -25,11 +25,23 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export const SELECT_SITE_TYPE_EVENT = "stockpoint:select-site-type";
 
-export function ContactForm() {
+type ContactFormProps = {
+  defaultSiteType?: string;
+  defaultSegment?: string;
+  defaultMessage?: string;
+};
+
+export function ContactForm({
+  defaultSiteType = "",
+  defaultSegment = "",
+  defaultMessage = "",
+}: ContactFormProps) {
   const [status, setStatus] = useState<Status>("idle");
   const [statusMessage, setStatusMessage] = useState("");
   const [errors, setErrors] = useState<FieldErrors>({});
-  const [selectedSiteType, setSelectedSiteType] = useState<string>("");
+  const [selectedSiteType, setSelectedSiteType] = useState<string>(
+    defaultSiteType,
+  );
   const [fallbackWhatsApp, setFallbackWhatsApp] = useState<string | null>(null);
   const formRef = useRef<HTMLFormElement>(null);
 
@@ -125,6 +137,8 @@ export function ContactForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...values,
+          source: "contact",
+          segment: defaultSegment || undefined,
           website: String(data.get("website") ?? ""),
         }),
       });
@@ -159,10 +173,10 @@ export function ContactForm() {
 
       setStatus("success");
       setStatusMessage(
-        `Thanks, ${values.name} — we’ve received your request and will reply from ${site.email} shortly.`,
+        `Thanks, ${values.name} — we’ve received your request and will reply from ${site.email} shortly. Day 0 nurture: grab the overview & menu below while you wait.`,
       );
       form.reset();
-      setSelectedSiteType("");
+      setSelectedSiteType(defaultSiteType);
     } catch {
       setFallbackWhatsApp(prefilledWhatsApp);
       setStatus("error");
@@ -314,6 +328,7 @@ export function ContactForm() {
           maxLength={3000}
           required
           placeholder="Foot traffic, preferred placement, menu needs (e.g. nut-free)…"
+          defaultValue={defaultMessage}
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? "message-error" : undefined}
           onChange={() => clearFieldError("message")}
@@ -356,6 +371,24 @@ export function ContactForm() {
           }`}
         >
           <p>{statusMessage}</p>
+          {status === "success" ? (
+            <div className="mt-3 flex flex-wrap gap-2">
+              <a
+                href={site.docs.overview.href}
+                className="btn btn-dark btn-sm"
+                download={site.docs.overview.filename}
+              >
+                Overview PDF
+              </a>
+              <a
+                href={site.docs.menu.href}
+                className="btn btn-outline btn-sm"
+                download={site.docs.menu.filename}
+              >
+                Menu PDF
+              </a>
+            </div>
+          ) : null}
           {fallbackWhatsApp ? (
             <a
               href={fallbackWhatsApp}

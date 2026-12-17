@@ -10,9 +10,21 @@ Single-page B2B landing for **Stockpoint Pte. Ltd.** — free-trial cashless com
 
 ## Page
 
-One landing at `/` with:
+Landing at `/` with:
 
-Hero · How it works · Benefits · Who we serve · Sample menu · PDF assets · FAQ · Contact · Footer
+Hero · How it works · Benefits · Who we serve · **Site-fit quiz / site-walk booking** · Sample menu · PDF assets · FAQ · Contact · Footer
+
+**Segment landings** at `/for/[slug]` (sports, hotels-coliving, schools, dorms, offices, industrial).
+
+### Lead tools
+
+| # | Feature | Where |
+| --- | --- | --- |
+| 1 | Site-fit quiz | `/#site-fit` |
+| 2 | Site-walk booking | `/#book-walk` |
+| 3 | Segment landings | `/for/...` |
+| 5 | Lead nurture | Day 0 PDF handoff in UI + Day 0–14 playbook in owner email |
+| 6 | CRM sync | Structured Web3Forms fields + optional `CRM_WEBHOOK_URL` |
 
 Legacy routes (`/partners`, `/customers`, `/suppliers`, `/contact`) permanently redirect into page anchors.
 
@@ -42,7 +54,8 @@ Put secrets only in **`.env.local`** (gitignored). Restart `npm run dev` after e
 
 | Name | Where | Purpose |
 | --- | --- | --- |
-| `WEB3FORMS_ACCESS_KEY` | Server env only (`.env.local` locally; host/CI secrets in deploy). Read by `/api/contact` via `process.env` — never `NEXT_PUBLIC_*`. | Delivers contact form to `stockpointsg@gmail.com` via Web3Forms |
+| `WEB3FORMS_ACCESS_KEY` | Server env only (`.env.local` locally; host/CI secrets in deploy). Read by `/api/contact` via `process.env` — never `NEXT_PUBLIC_*`. | Delivers contact / quiz / booking leads to `stockpointsg@gmail.com` |
+| `CRM_WEBHOOK_URL` | Optional server env | POST JSON lead rows to Zapier / Make / Apps Script |
 | `NEXT_PUBLIC_SITE_URL` | Build/runtime env | Canonical URL for SEO / sitemap / OG |
 
 ### Setting `WEB3FORMS_ACCESS_KEY`

@@ -19,7 +19,7 @@ export function Header() {
   }, [open]);
 
   useEffect(() => {
-    const ids = nav.map((item) => item.href.replace(/^#/, ""));
+    const ids = nav.map((item) => item.href.replace(/^\/?#/, ""));
     const elements = ids
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
@@ -86,12 +86,15 @@ export function Header() {
             aria-label="Primary"
           >
             {nav.map((item) => {
-              const id = item.href.replace(/^#/, "");
+              const id = item.href.replace(/^\/?#/, "");
               const isActive = activeId === id;
+              const href = item.href.startsWith("#")
+                ? `/${item.href}`
+                : item.href;
               return (
-                <a
+                <Link
                   key={item.href}
-                  href={item.href}
+                  href={href}
                   aria-current={isActive ? "location" : undefined}
                   className={`rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${
                     isActive
@@ -100,15 +103,15 @@ export function Header() {
                   }`}
                 >
                   {item.label}
-                </a>
+                </Link>
               );
             })}
           </nav>
 
           <div className="flex items-center gap-2">
-            <a href="#contact" className="btn btn-primary btn-sm">
+            <Link href="/#contact" className="btn btn-primary btn-sm">
               Free trial
-            </a>
+            </Link>
             <button
               type="button"
               className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 transition-colors hover:bg-white/10 lg:hidden"
@@ -149,12 +152,15 @@ export function Header() {
           >
             <ul className="flex flex-col gap-1">
               {nav.map((item) => {
-                const id = item.href.replace(/^#/, "");
+                const id = item.href.replace(/^\/?#/, "");
                 const isActive = activeId === id;
+                const href = item.href.startsWith("#")
+                  ? `/${item.href}`
+                  : item.href;
                 return (
                   <li key={item.href}>
-                    <a
-                      href={item.href}
+                    <Link
+                      href={href}
                       aria-current={isActive ? "location" : undefined}
                       className={`block rounded-xl px-3 py-2.5 text-base font-medium transition-colors ${
                         isActive
@@ -164,7 +170,7 @@ export function Header() {
                       onClick={() => setOpen(false)}
                     >
                       {item.label}
-                    </a>
+                    </Link>
                   </li>
                 );
               })}

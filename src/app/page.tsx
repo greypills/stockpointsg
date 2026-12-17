@@ -1,7 +1,8 @@
 import Image from "next/image";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ContactForm } from "@/components/ContactForm";
-import { SiteTypeLink } from "@/components/SiteTypeLink";
+import { HostTools } from "@/components/HostTools";
 import {
   benefits,
   faqs,
@@ -189,13 +190,13 @@ export default function HomePage() {
             Who we serve
           </h2>
           <p className="mt-3 max-w-2xl text-base text-ink-soft/80 md:text-lg">
-            Built for facility, estate, leasing, and admin managers. Pick your
-            site type below to pre-fill a trial request.
+            Built for facility, estate, leasing, and admin managers. Open a
+            segment page for tailored copy, or jump to the site-fit quiz.
           </p>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {segments.map((item) => (
               <article
-                key={item.title}
+                key={item.slug}
                 className="surface-card group flex flex-col justify-between p-6"
               >
                 <div>
@@ -206,9 +207,41 @@ export default function HomePage() {
                     {item.copy}
                   </p>
                 </div>
-                <SiteTypeLink siteType={item.siteType} />
+                <Link
+                  href={`/for/${item.slug}`}
+                  className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-royal transition-colors hover:text-orange"
+                >
+                  <span>Open segment page</span>
+                  <span aria-hidden="true">→</span>
+                </Link>
               </article>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Site-fit quiz + walk booking */}
+      <section
+        id="site-fit"
+        className="section-pad scroll-mt-24 bg-mist/55"
+      >
+        <div
+          id="book-walk"
+          className="mx-auto max-w-6xl scroll-mt-24 px-5 md:px-8"
+        >
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-royal">
+            Qualify &amp; schedule
+          </p>
+          <h2 className="font-display mt-2 text-3xl font-bold tracking-tight text-ink md:text-4xl">
+            Check fit or book a walk
+          </h2>
+          <p className="mt-3 max-w-2xl text-base text-ink-soft/80 md:text-lg">
+            Self-qualify in under a minute, or pick a Tue–Thu afternoon slot for
+            a 20-minute site walk. Answers feed our CRM and 14-day nurture
+            checklist.
+          </p>
+          <div className="mt-10">
+            <HostTools />
           </div>
         </div>
       </section>

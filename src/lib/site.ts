@@ -37,6 +37,7 @@ export const nav = [
   { href: "#how-it-works", label: "How it works" },
   { href: "#benefits", label: "Benefits" },
   { href: "#who-we-serve", label: "Who we serve" },
+  { href: "#site-fit", label: "Site fit" },
   { href: "#menu", label: "Menu" },
   { href: "#faq", label: "FAQ" },
   { href: "#contact", label: "Contact" },
@@ -65,37 +66,52 @@ export function getSiteTypeLabel(value: string): string | undefined {
   return siteTypes.find((item) => item.value === value)?.label;
 }
 
+export type SegmentSlug =
+  | "sports"
+  | "hotels-coliving"
+  | "schools"
+  | "dorms"
+  | "offices"
+  | "industrial";
+
 export const segments: ReadonlyArray<{
+  slug: SegmentSlug;
   siteType: SiteTypeValue;
   title: string;
   copy: string;
 }> = [
   {
+    slug: "sports",
     siteType: "sports-leisure-gym",
     title: "Sports, leisure & gyms",
     copy: "Studios, bouldering halls, and training venues that want recovery snacks and chilled drinks on site.",
   },
   {
+    slug: "hotels-coliving",
     siteType: "hotel-coliving",
     title: "Hotels & co-living",
     copy: "Serviced residences and hospitality floors where guests need convenient, cashless options around the clock.",
   },
   {
+    slug: "schools",
     siteType: "school",
     title: "Schools & campuses",
     copy: "International schools, JCs, ITEs, polys, unis, and private education — including nut-free menus when required.",
   },
   {
+    slug: "dorms",
     siteType: "dorm-hostel",
     title: "Dorms & hostels",
     copy: "Resident amenities that stay stocked without adding work for your operations team.",
   },
   {
+    slug: "offices",
     siteType: "office-business-park",
     title: "Offices & business parks",
     copy: "CBD floors and campus workplaces where late meetings and early starts still need something nearby.",
   },
   {
+    slug: "industrial",
     siteType: "industrial-logistics",
     title: "Industrial & logistics",
     copy: "Warehouses, hubs, and new developments with shift patterns that need reliable break-area access.",
