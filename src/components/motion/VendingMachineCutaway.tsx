@@ -274,8 +274,8 @@ export const VendingMachineCutaway = forwardRef<
 
           // Orbit smoothly from front-left (-16 deg) to front-right (+24 deg) as the left-hinged door swings open
           const az = degToRad(-16 + open * 40 + drift * 3.5 * open);
-          const radius = 3.65 + open * 0.24;
-          const targetX = open * 0.06;
+          const radius = 3.65 + open * 0.62;
+          const targetX = open * -0.22;
           const targetY = 0.96;
           const targetZ = 0.04;
           camera.position.set(
