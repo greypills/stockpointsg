@@ -55,7 +55,6 @@ export const VendingMachineCutaway = forwardRef<
 >(function VendingMachineCutaway({ className = "" }, ref) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const posterRef = useRef<HTMLImageElement>(null);
-  const ambientGlowRef = useRef<HTMLDivElement>(null);
   const paymentAnchorRef = useRef<HTMLDivElement>(null);
   const beaconWrapRef = useRef<HTMLDivElement>(null);
 
@@ -93,7 +92,7 @@ export const VendingMachineCutaway = forwardRef<
     ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
     drawnIdxRef.current = resolved;
 
-    if (!posterHiddenRef.current && resolved === 0) {
+    if (!posterHiddenRef.current && (resolved === 0 || targetIdxRef.current > 0)) {
       posterHiddenRef.current = true;
       canvas.style.opacity = "1";
       if (posterRef.current) {
@@ -106,9 +105,7 @@ export const VendingMachineCutaway = forwardRef<
     applyFrame(state: CutawayFrameState) {
       const open = clamp01(state.openAmount);
       const drift = Math.min(1, Math.max(-1, state.hoverDrift));
-      const glow = clamp01(state.interiorGlow);
       const beacon = clamp01(state.paymentBeacon);
-      const sealed = clamp01(state.sealedRim);
 
       const scrub = clamp01(open + drift * 0.02 * open);
       const frameIdx = Math.min(
@@ -118,14 +115,6 @@ export const VendingMachineCutaway = forwardRef<
       targetIdxRef.current = frameIdx;
       drawFrameIndex(frameIdx);
 
-      if (ambientGlowRef.current) {
-        ambientGlowRef.current.style.opacity = (
-          0.08 +
-          glow * 0.24 +
-          sealed * 0.08 +
-          beacon * 0.1
-        ).toFixed(3);
-      }
       if (beaconWrapRef.current) {
         beaconWrapRef.current.style.opacity = beacon.toFixed(3);
         beaconWrapRef.current.style.transform = `translate(-50%, -50%) scale(${(
@@ -200,18 +189,6 @@ export const VendingMachineCutaway = forwardRef<
           aspectRatio: `${width} / ${height}`,
         }}
       >
-        {/* Subtle back ambient halo */}
-        <div
-          ref={ambientGlowRef}
-          aria-hidden="true"
-          className="pointer-events-none absolute -inset-[10%] will-change-[opacity]"
-          style={{
-            background:
-              "radial-gradient(ellipse at 52% 46%, rgba(41,151,255,0.22) 0%, rgba(255,244,224,0.08) 34%, rgba(0,0,0,0) 70%)",
-            opacity: 0.08,
-          }}
-        />
-
         {/* Instant-paint poster (frame-00.webp) shown immediately before canvas hydrates */}
         {/* eslint-disable @next/next/no-img-element */}
         <img
