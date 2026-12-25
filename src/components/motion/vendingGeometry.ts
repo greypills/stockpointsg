@@ -16,6 +16,7 @@ export const VENDING_ASSETS = {
   closed: "/vending/machine-34-closed.webp",
   body: "/vending/machine-34-body.webp",
   door: "/vending/machine-34-door.webp",
+  model: "/vending/vending_machine.glb",
 } as const;
 
 export const VENDING_GEOMETRY: {

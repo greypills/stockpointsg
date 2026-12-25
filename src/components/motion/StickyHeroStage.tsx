@@ -107,7 +107,7 @@ function computeChoreography(progress: number): ChoreographySample {
 }
 
 /**
- * Pure-black `#000000` Apple keynote hero stage with a pinned 2-layer 3/4 studio cutaway:
+ * Pure-black `#000000` Apple keynote hero stage with a pinned real-time 3D GLB vending machine:
  * - Desktop (`>=1024px`, motion enabled): left copy, right machine + cards, and bottom 4-stat bar stay pinned across `280vh`.
  * - Mobile (`<1024px`, motion enabled): editorial intro scrolls naturally above a dedicated `260vh` sticky track that pins the machine + appearing message cards cleanly inside `calc(100svh - 52px)`.
  * - Messages 01 -> 02 -> 03 genuinely appear one by one from `opacity: 0` as the user scrolls.
@@ -485,6 +485,13 @@ export function StickyHeroStage({
     };
   }, [ensureAnimationLoop, measurePointer, readScrollTarget, reducedMotion]);
 
+  const handleAnchorReady = useCallback(() => {
+    pointerNeedsMeasureRef.current = true;
+    if (isClosedRef.current) {
+      measurePointer();
+    }
+  }, [measurePointer]);
+
   const handleSelectPhase = (index: number) => {
     const beat = BEAT_CARDS[index];
     if (!beat) return;
@@ -593,7 +600,10 @@ export function StickyHeroStage({
             >
               {/* Left Sub-Column: Pinned 3/4 Vending Machine (stays fixed on screen while scrolling) */}
               <div className="relative z-10 min-w-0 overflow-visible">
-                <VendingMachineCutaway ref={cutawayRef} />
+                <VendingMachineCutaway
+                  ref={cutawayRef}
+                  onAnchorReady={handleAnchorReady}
+                />
               </div>
 
               {/* Right / Below Sub-Column: 3 Message Cards appearing one by one (01 -> 02 -> 03) */}
