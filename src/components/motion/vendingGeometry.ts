@@ -18,6 +18,15 @@ export const VENDING_ASSETS = {
   door: "/vending/machine-34-door.webp",
 } as const;
 
+export const VENDING_FRAMES = {
+  count: 60,
+  dir: "/vending/frames",
+  getFrameSrc(index: number): string {
+    const clamped = Math.min(59, Math.max(0, Math.round(index)));
+    return `/vending/frames/frame-${String(clamped).padStart(2, "0")}.webp`;
+  },
+} as const;
+
 export const VENDING_GEOMETRY: {
   /** Natural pixel dimensions of the 3/4 studio master renders */
   width: number;
@@ -49,5 +58,5 @@ export const VENDING_GEOMETRY: {
   ],
   explodeOffset: { x: -14.17, y: 1.46 },
   explodeScale: 1.035,
-  paymentReaderAnchor: { x: 58.89, y: 52.29 },
+  paymentReaderAnchor: { x: 57.66, y: 56.26 },
 };

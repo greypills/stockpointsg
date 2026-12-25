@@ -107,7 +107,7 @@ function computeChoreography(progress: number): ChoreographySample {
 }
 
 /**
- * Pure-black `#000000` Apple keynote hero stage with a pinned 2-layer 3/4 studio cutaway:
+ * Pure-black `#000000` Apple keynote hero stage with a pinned 60fps Cycles WebP frame sequence:
  * - Desktop (`>=1024px`, motion enabled): left copy, right machine + cards, and bottom 4-stat bar stay pinned across `280vh`.
  * - Mobile (`<1024px`, motion enabled): editorial intro scrolls naturally above a dedicated `260vh` sticky track that pins the machine + appearing message cards cleanly inside `calc(100svh - 52px)`.
  * - Messages 01 -> 02 -> 03 genuinely appear one by one from `opacity: 0` as the user scrolls.
