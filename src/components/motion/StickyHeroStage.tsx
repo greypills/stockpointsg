@@ -25,19 +25,19 @@ export interface StickyHeroStageProps {
 const BEAT_CARDS = [
   {
     num: "01",
-    title: "Free setup, if you qualify",
-    body: "We deliver, install and stock it. You provide a sheltered spot, always-on 13A power, and restock access.",
+    title: "Zero setup cost",
+    body: "For qualifying sites, we deliver, install and stock it. You provide a sheltered spot, an always-on 13A power point, and access for restocking.",
     targetProgress: 0,
   },
   {
     num: "02",
     title: "Snacks over cold drinks",
-    body: "Snack shelves sit above the bottles and cans, kept at 4°C.",
+    body: "Snack shelves sit above shelves of bottles and cans, kept at 4°C.",
     targetProgress: 0.5,
   },
   {
     num: "03",
-    title: "Cashless, and looked after",
+    title: "Cashless and fully managed",
     body: "PayNow, cards and mobile wallets. Our Singapore team restocks and maintains it.",
     targetProgress: 0.97,
   },

@@ -7,7 +7,7 @@ export const site = {
   legalName: "Stockpoint Pte. Ltd.",
   tagline: "Snack & drink vending · Singapore",
   description:
-    "Cashless snack and drink machines for qualifying sites in Singapore. We install, restock and look after them. The free trial covers utilities.",
+    "A snack and drink machine for qualifying sites in Singapore. Zero setup cost, cashless checkout, restocked and maintained by a local team. The free trial covers utilities.",
   url: rawSiteUrl,
   email: "stockpointsg@gmail.com",
   whatsapp: "6597961116",
@@ -52,7 +52,7 @@ export const highlights = [
 
 export const siteTypes = [
   { value: "sports-leisure-gym", label: "Sports / leisure / gym / studio" },
-  { value: "hotel-coliving", label: "Condo / hotel / co-living" },
+  { value: "hotel-coliving", label: "Condo / hotel / serviced residence / co-living" },
   { value: "school", label: "School / campus" },
   { value: "dorm-hostel", label: "Dorm / hostel" },
   { value: "office-business-park", label: "CBD office / business park" },
@@ -84,37 +84,37 @@ export const segments: ReadonlyArray<{
     slug: "sports",
     siteType: "sports-leisure-gym",
     title: "Sports, leisure & gyms",
-    copy: "Cold drinks and snacks for gyms, studios, courts and sports halls, close to where members already walk.",
+    copy: "Gyms, studios, courts and sports halls that want cold drinks and snacks where members already walk past.",
   },
   {
     slug: "hotels-coliving",
     siteType: "hotel-coliving",
     title: "Hotels, condominiums & co-living",
-    copy: "A snack or cold drink for condominiums, hotels and co-living, without running a staffed shop.",
+    copy: "Condominiums, serviced residences and co-living spaces where residents want a snack or a cold drink without a staffed shop.",
   },
   {
     slug: "schools",
     siteType: "school",
     title: "Schools & campuses",
-    copy: "Snacks and chilled drinks for schools and campuses, including after CCA.",
+    copy: "Schools and campuses that want snacks and chilled drinks where students already gather, including after CCA.",
   },
   {
     slug: "dorms",
     siteType: "dorm-hostel",
     title: "Dorms & hostels",
-    copy: "Something to eat for hostels and dorms, after the canteen has shut.",
+    copy: "Hostels and dorms where people get back late and the canteen is already shut.",
   },
   {
     slug: "offices",
     siteType: "office-business-park",
     title: "Offices & business parks",
-    copy: "A pantry backup for CBD offices and business parks, from early starts to late meetings.",
+    copy: "Office pantries in the CBD and business parks, for early starts, late meetings and everything in between.",
   },
   {
     slug: "industrial",
     siteType: "industrial-logistics",
     title: "Industrial & logistics",
-    copy: "Break-area snacks and drinks for warehouses, factories and logistics sites on shift work.",
+    copy: "Warehouses, factories and logistics sites with break areas that run on shift patterns.",
   },
 ];
 
@@ -122,7 +122,7 @@ export const menuCategories = {
   snacks: [
     {
       name: "Less-sugar picks",
-      detail: "Baked chips, nuts and seeds. Nut-free swaps if your site asks.",
+      detail: "Baked chips, nuts and seeds, or nut-free swaps if your site asks for them.",
     },
     {
       name: "Local favourites",
@@ -130,11 +130,11 @@ export const menuCategories = {
     },
     {
       name: "Protein & energy bars",
-      detail: "Handy after a workout or a mid-afternoon break.",
+      detail: "For after a workout or a mid-afternoon break.",
     },
     {
       name: "Everyday classics",
-      detail: "Crisps, biscuits and savoury bites for between meetings.",
+      detail: "Crisps, biscuits and savoury bites people reach for between meetings.",
     },
   ],
   drinks: [
@@ -152,7 +152,7 @@ export const menuCategories = {
     },
     {
       name: "Isotonic drinks",
-      detail: "A cold drink after the gym, studio or sports hall.",
+      detail: "Hydration picks for gyms, studios and sports venues.",
     },
   ],
 } as const;
@@ -160,7 +160,7 @@ export const menuCategories = {
 export const faqs = [
   {
     q: "What does it cost us?",
-    a: "For qualifying sites, nothing to set up. The free trial covers delivery, installation, stocking, restocking, maintenance and utilities. If it works well, revenue share is open for discussion.",
+    a: "Nothing to set up, for qualifying sites. The free trial covers delivery, installation, stocking, restocking, maintenance and utilities. If it works well, revenue share is open for discussion.",
   },
   {
     q: "Who can have a machine?",
@@ -168,11 +168,11 @@ export const faqs = [
   },
   {
     q: "How much space and power do we need?",
-    a: "A small indoor or sheltered spot, out of rain and direct sun, plus a standard always-on 13A power point nearby. We confirm the spot on a short site visit.",
+    a: "Floor space for one snack and drink machine, a small indoor or sheltered spot out of rain and direct sun, and a standard always-on 13A power point nearby. We confirm the spot on a short site visit.",
   },
   {
     q: "How long is the free trial?",
-    a: "Usually 1 to 6 months. We agree the length with you for your site.",
+    a: "The trial length is flexible. It is usually 1 to 6 months, agreed with you for your site.",
   },
   {
     q: "What can people pay with?",
@@ -180,11 +180,11 @@ export const faqs = [
   },
   {
     q: "What does the machine sell?",
-    a: "Packaged snacks and chilled drinks. We agree the starting mix with you, then change it as we see what sells.",
+    a: "Packaged snacks and chilled drinks. We agree the starting mix with you, then adjust it from what sells.",
   },
   {
     q: "How often do you restock?",
-    a: "We restock around sales and stock levels. There is no fixed cadence. If something needs a repair, we aim to respond within 24–48 hours.",
+    a: "Restocking follows sales and stock levels. There is no fixed cadence. If something needs a repair, we aim to respond within 24–48 hours.",
   },
   {
     q: "How do we end the trial?",
@@ -199,15 +199,15 @@ export const faqs = [
 export const steps = [
   {
     title: "Chat",
-    copy: "Tell us about your site, who uses it, and anything the menu should leave out.",
+    copy: "Tell us about your site, who uses it, and anything the menu needs to avoid.",
   },
   {
     title: "Site visit",
-    copy: "We check the spot, the always-on 13A power point, and how people move through the space.",
+    copy: "We check the spot, the always-on 13A power point and how people move through the space, so the machine goes where it will be used.",
   },
   {
     title: "Install",
-    copy: "We deliver, install and fill the shelves with a mix picked for your site.",
+    copy: "We deliver, install and fill the snack and drink shelves with a mix picked for your site.",
   },
   {
     title: "We run it",
@@ -218,15 +218,15 @@ export const steps = [
 export const benefits = [
   {
     title: "Free trial, zero setup cost",
-    copy: "For qualifying sites, we install and run the machine so you can judge it on real use. The trial covers utilities.",
+    copy: "For qualifying sites, we install and run the machine so you can judge it on real use. The free trial covers utilities.",
   },
   {
-    title: "Fully managed",
-    copy: "Stocking, restocking, cleaning and repairs stay with us. Your team does not look after the machine.",
+    title: "Fully managed vending",
+    copy: "Stocking, restocking, cleaning and repairs stay with us. Your team does not have to look after the machine.",
   },
   {
     title: "Cashless checkout",
-    copy: "Cards, PayNow and mobile wallets. Nobody needs to hunt for coins.",
+    copy: "Cards, PayNow and mobile wallets, so nobody has to hunt for coins.",
   },
   {
     title: "A menu that fits your site",
@@ -238,6 +238,6 @@ export const benefits = [
   },
   {
     title: "A Singapore team you can WhatsApp",
-    copy: "You deal with our Singapore team on WhatsApp, including restocking and repair questions.",
+    copy: "Message the Singapore team that runs your machine. You deal with people here, on WhatsApp.",
   },
 ] as const;

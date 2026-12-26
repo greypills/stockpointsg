@@ -22,7 +22,7 @@ import {
 } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Snack and drink vending in Singapore, free trial",
+  title: "Snack and drink vending, free trial in Singapore",
   description: site.description,
   keywords: [
     "snack and drink vending Singapore",
@@ -46,8 +46,8 @@ export default function HomePage() {
       {/* 1. Dark Keynote Hero Stage (#top, #000000) */}
       <StickyHeroStage
         eyebrow={site.tagline}
-        headline="Snacks and cold drinks for your site, free to try."
-        subheadline="Cashless checkout, looked after by our Singapore team. For qualifying sites, setup is free and the trial covers utilities."
+        headline="A vending machine for your site, with zero setup cost."
+        subheadline="Snacks and cold drinks, with cashless checkout. We install, restock and maintain the machine, and the free trial covers utilities. For qualifying sites in Singapore."
         primaryCta={{ label: "Request a free trial", href: "#contact" }}
         secondaryCta={{
           label: "Book a site visit",
@@ -63,7 +63,7 @@ export default function HomePage() {
           <KineticTextReveal
             eyebrow="What a qualifying site needs"
             tone="light"
-            text="A sheltered indoor spot, an always-on 13A power point, and access for restocking during operating hours."
+            text="A small indoor or sheltered space, an always-on 13A power point, and access for restocking during operating hours."
             highlightWords={["sheltered", "always-on", "13A", "restocking"]}
           />
         </div>
@@ -78,7 +78,7 @@ export default function HomePage() {
           <ScrollScrubTimeline
             eyebrow="Simple rollout"
             title="How the free trial works"
-            subtitle="From a first chat to a stocked machine on your site."
+            subtitle="Four steps from a first chat to a stocked machine on your site."
             steps={rolloutSteps}
             tone="dark"
           />
@@ -99,7 +99,7 @@ export default function HomePage() {
               What your site gets
             </h2>
             <p className="mt-3 text-[17px] font-normal leading-[1.47] tracking-[-0.022em] text-[#333333] sm:text-[19px]">
-              We install, restock and look after the machine. Your team does not
+              We install, restock and maintain the machine. Your team does not
               have to run it.
             </p>
           </div>
@@ -142,7 +142,7 @@ export default function HomePage() {
               Sites we work with in Singapore
             </h2>
             <p className="mt-3 text-[17px] font-normal leading-[1.47] tracking-[-0.022em] text-[#cccccc] sm:text-[19px]">
-              Facilities, estate, school and admin teams use StockPoint for
+              Facilities, estate, school and admin managers use StockPoint for
               staff, students, members and residents. Open the page for your
               kind of site, or{" "}
               <a href="#site-fit" className="apple-link-dark">
@@ -195,11 +195,12 @@ export default function HomePage() {
               Not sure yet?
             </p>
             <h2 className="apple-display-lg mt-2 text-[#1d1d1f]">
-              See if your site fits, or book a 20-minute visit.
+              Check if your site fits, or book a 20-minute visit on a Tuesday
+              to Thursday afternoon.
             </h2>
             <p className="mt-3 text-[17px] font-normal leading-[1.47] tracking-[-0.022em] text-[#333333] sm:text-[19px]">
-              Answer four short questions, or pick a Tuesday to Thursday
-              afternoon. We will check the space and the power point.
+              Answer four short questions, or pick an afternoon slot and we
+              will look at the space and the power point.
             </p>
           </div>
 
@@ -221,8 +222,8 @@ export default function HomePage() {
                 Sample menu preview
               </h2>
               <p className="mt-3 text-[17px] font-normal leading-[1.47] tracking-[-0.022em] text-[#333333] sm:text-[19px]">
-                Each machine gets a mix of snacks and chilled drinks, then we
-                adjust it from what sells. If your site needs a nut-free mix, we
+                Each machine gets a mix of snacks and chilled drinks, adjusted
+                as we learn what sells. If your site needs a nut-free mix, we
                 can talk that through.
               </p>
             </div>
@@ -312,7 +313,8 @@ export default function HomePage() {
                   </h3>
                   <p className="mt-2.5 text-[17px] font-normal leading-[1.47] tracking-[-0.022em] text-[#cccccc]">
                     How the free trial works, what a qualifying site needs, and
-                    how we roll it out.
+                    how we roll it out. Ready to share with facilities and
+                    admin teams.
                   </p>
                 </div>
                 <div className="mt-6">
@@ -365,7 +367,7 @@ export default function HomePage() {
               Common questions
             </p>
             <h2 className="apple-display-lg mt-2 text-[#1d1d1f]">
-              Questions site managers ask
+              Questions about the trial
             </h2>
           </div>
 
@@ -408,7 +410,7 @@ export default function HomePage() {
             </h2>
             <p className="mt-4 text-[17px] font-normal leading-[1.47] tracking-[-0.022em] text-[#333333]">
               Tell us about your site and we’ll get in touch. You can also
-              WhatsApp us, or email{" "}
+              message us on WhatsApp, or email{" "}
               <a href={`mailto:${site.email}`} className="apple-link">
                 {site.email}
               </a>
@@ -450,7 +452,7 @@ export default function HomePage() {
       </section>
 
       <FloatingStickyBar
-        label="Snacks and drinks · free trial"
+        label="Snack & drink vending · free trial"
         primaryCta={{ label: "Request a free trial", href: "#contact" }}
         secondaryCta={{
           label: "Book a site visit",

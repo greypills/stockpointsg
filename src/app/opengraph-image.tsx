@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "StockPoint — snacks and cold drinks, free to try";
+export const alt = "StockPoint — a vending machine for your site, with zero setup cost";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -89,7 +89,7 @@ export default function OpenGraphImage() {
                 letterSpacing: -0.4,
               }}
             >
-              Snacks and cold drinks, free to try.
+              A vending machine for your site, with zero setup cost.
             </div>
           </div>
 

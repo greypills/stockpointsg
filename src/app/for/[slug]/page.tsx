@@ -185,8 +185,8 @@ export default async function SegmentLandingPage({ params }: Props) {
             </h2>
             <p className="mt-4 text-[17px] font-normal leading-[1.47] tracking-[-0.022em] text-[#333333]">
               Book a 20-minute visit on a Tuesday to Thursday afternoon. We
-              will check the power point, the sheltered space, and where people
-              walk.
+              will check the power point, the sheltered space, and how people
+              move through the area.
             </p>
             <div className="mt-7">
               <a
@@ -223,7 +223,7 @@ export default async function SegmentLandingPage({ params }: Props) {
                 Request a free trial
               </h2>
               <p className="mt-4 text-[17px] font-normal leading-[1.47] tracking-[-0.022em] text-[#333333]">
-                Tell us about your site and we’ll get in touch with next steps.
+                Tell us about your site and we’ll get in touch with the next steps.
               </p>
               <p className="mt-4 text-[14px] font-normal leading-[1.43] tracking-[-0.015em] text-[#7a7a7a]">
                 Prefer direct chat?{" "}

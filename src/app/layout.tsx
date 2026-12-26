@@ -33,12 +33,12 @@ export const metadata: Metadata = {
     locale: "en_SG",
     url: site.url,
     siteName: site.name,
-    title: `${site.name} — Snacks and cold drinks, free to try`,
+    title: `${site.name} — A vending machine for your site, with zero setup cost`,
     description: site.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} — Snacks and cold drinks, free to try`,
+    title: `${site.name} — A vending machine for your site, with zero setup cost`,
     description: site.description,
   },
   robots: {

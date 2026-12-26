@@ -166,7 +166,7 @@ export function SiteFitQuiz() {
           website: String(data.get("website") ?? ""),
           message:
             noteText ||
-            `Site-fit quiz completed. Signal: ${fit.label}. Next: ${fit.nextStep}`,
+            `Site-fit quiz completed. Fit: ${fit.label}. Next: ${fit.nextStep}`,
         }),
       });
 

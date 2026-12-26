@@ -76,7 +76,7 @@ export function scoreQuizFit(answers: QuizAnswerMap): {
       label: "A site visit would help confirm the fit",
       tone: "borderline",
       nextStep:
-        "Book a 20-minute site visit, or WhatsApp us photos of the spot.",
+        "Book a 20-minute site visit, or WhatsApp us a few photos of the spot.",
     };
   }
 
@@ -86,7 +86,7 @@ export function scoreQuizFit(answers: QuizAnswerMap): {
         label: "Strong fit",
         tone: "strong",
         nextStep:
-          "Request a free trial. We’ll line up a site visit and a starting menu.",
+          "Request a free trial. We’ll arrange a site visit and a starting menu.",
       };
     }
   }
@@ -130,7 +130,7 @@ export const nurtureSequence = [
     day: 3,
     title: "Segment story",
     subject: "Quick note on how StockPoint works on sites like yours",
-    body: `A short note on how StockPoint works on sites like yours: a free trial, cashless snacks and chilled drinks, and restocking looked after by our Singapore team.\n\nHappy to arrange a short call or a site visit this week.\n\nWhatsApp ${site.whatsappShort} · ${site.email}`,
+    body: `A short note on how StockPoint works on sites like yours: a free trial, cashless snacks and chilled drinks, and restocking by our Singapore team.\n\nHappy to arrange a short call or a site visit this week.\n\nWhatsApp ${site.whatsappShort} · ${site.email}`,
   },
   {
     day: 8,
@@ -165,9 +165,9 @@ export const segmentLandings: SegmentLanding[] = [
     navLabel: "Sports & gyms",
     title: "Sports, leisure & gyms",
     metaTitle: "Gym and sports vending in Singapore",
-    headline: "Cold drinks and snacks, just off the court.",
+    headline: "Cold drinks and snacks, right off the court.",
     blurb:
-      "A machine for studios, courts, climbing walls and sports halls in Singapore. We install, restock and look after it. For qualifying sites.",
+      "A machine for studios, courts, climbing walls and sports halls in Singapore. We install, restock and maintain it. For qualifying sites.",
     proof: "Typical spots: reception, the corridor to the courts, spectator areas",
     bullets: [
       "Members can pick up water, isotonic drinks and snacks on the way to and from the courts, with no staffed counter.",
@@ -184,7 +184,7 @@ export const segmentLandings: SegmentLanding[] = [
     metaTitle: "Vending for hotels, condos and co-living in Singapore",
     headline: "A late-night snack, without a late-night shop.",
     blurb:
-      "Cashless snacks and drinks for condominiums, hotels, serviced residences and co-living in Singapore. Residents can buy at any hour. Your team does not have to run it.",
+      "Cashless snacks and drinks for condominiums, hotels, serviced residences and co-living in Singapore. Residents can buy at any hour, and your team does not have to run the machine.",
     proof: "Typical spots: lift lobbies, clubhouses, mail rooms, side lobbies",
     bullets: [
       "Residents and guests can get a snack or cold drink outside shop hours, with no night-shift staffing.",
@@ -201,7 +201,7 @@ export const segmentLandings: SegmentLanding[] = [
     metaTitle: "School vending in Singapore",
     headline: "Hungry after CCA? Sorted.",
     blurb:
-      "Snacks and chilled drinks where students already gather. We install, restock and look after the machine. For qualifying school sites in Singapore.",
+      "Snacks and chilled drinks where students already gather after lessons and CCA. We install, restock and maintain the machine. For qualifying school sites in Singapore.",
     proof: "Typical spots: covered walkways, CCA blocks, boarding houses",
     bullets: [
       "Students can pick up a snack or cold drink after CCA, without keeping the canteen open.",
@@ -218,7 +218,7 @@ export const segmentLandings: SegmentLanding[] = [
     metaTitle: "Dorm and hostel vending in Singapore",
     headline: "Something to eat when residents get back late.",
     blurb:
-      "Snacks and chilled drinks for hostels and dorms in Singapore, after the canteen closes. Your ops team does not have to run it.",
+      "Snacks and chilled drinks for hostels and dorms in Singapore, after the canteen closes. Your operations team does not have to run the machine.",
     proof: "Typical spots: common rooms, lift lobbies, pantry corridors",
     bullets: [
       "Residents can get snacks and cold drinks after the canteen closes, including on late returns.",
@@ -235,7 +235,7 @@ export const segmentLandings: SegmentLanding[] = [
     metaTitle: "Office pantry vending in Singapore",
     headline: "A stocked office pantry, minus the pantry run.",
     blurb:
-      "A pantry machine for CBD offices and business parks in Singapore. We stock it, clean it and fix it. Qualifying sites can try it free first.",
+      "A pantry machine for CBD offices and business parks in Singapore. We stock it, clean it and repair it. Qualifying sites can try it free first.",
     proof: "Typical spots: pantries, lift lobbies, floors that work late",
     bullets: [
       "Staff can get a snack or cold drink for early starts, late meetings and weekend work.",
@@ -250,7 +250,7 @@ export const segmentLandings: SegmentLanding[] = [
     navLabel: "Industrial",
     title: "Industrial & logistics",
     metaTitle: "Warehouse and factory vending in Singapore",
-    headline: "Snacks and drinks that keep up with your shifts.",
+    headline: "A break-room vending machine that keeps up with your shifts.",
     blurb:
       "Snacks and chilled drinks for warehouses, factories and logistics sites in Singapore. We restock and maintain the machine, so your team does not have to.",
     proof: "Typical spots: canteen annexes, rest areas, gatehouse corridors",
