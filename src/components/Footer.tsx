@@ -31,7 +31,7 @@ export function Footer() {
 
           <div>
             <h2 className="text-[14px] font-semibold leading-[1.29] tracking-[-0.224px] text-[#1d1d1f]">
-              Who We Serve
+              Who we serve
             </h2>
             <ul className="mt-3 text-[14px] font-normal leading-[2.1] tracking-[-0.14px] text-[#333333]">
               {segments.map((segment) => (
@@ -75,7 +75,7 @@ export function Footer() {
 
           <div>
             <h2 className="text-[14px] font-semibold leading-[1.29] tracking-[-0.224px] text-[#1d1d1f]">
-              Direct Contact
+              Direct contact
             </h2>
             <ul className="mt-3 text-[14px] font-normal leading-[2.1] tracking-[-0.14px] text-[#333333]">
               <li>
@@ -102,7 +102,7 @@ export function Footer() {
 
         <div className="mt-12 border-t border-[#e0e0e0] pt-5 text-[12px] font-normal leading-[1.5] tracking-[-0.12px] text-[#7a7a7a]">
           <p>
-            Questions about placement, power, or custom menus?{" "}
+            Questions about placement, power or the menu?{" "}
             <a
               href={whatsappHref()}
               target="_blank"

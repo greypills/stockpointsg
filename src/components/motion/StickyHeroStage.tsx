@@ -26,19 +26,19 @@ const BEAT_CARDS = [
   {
     num: "01",
     title: "Zero setup cost",
-    body: "Delivered, installed, and trialled free — only a standard 13A socket needed.",
+    body: "For qualifying sites, we deliver, install and stock it. You provide a sheltered spot, an always-on 13A power point, and access for restocking.",
     targetProgress: 0,
   },
   {
     num: "02",
-    title: "6-tray chilled + snack",
-    body: "3 trays of healthy snacks above 3 trays of 4°C chilled bottled drinks & cans.",
+    title: "Snacks over cold drinks",
+    body: "Snack shelves sit above shelves of bottles and cans, kept at 4°C.",
     targetProgress: 0.5,
   },
   {
     num: "03",
-    title: "100% cashless & managed",
-    body: "PayNow, cards & mobile wallets — restocked and maintained by our SG team.",
+    title: "Cashless and fully managed",
+    body: "PayNow, cards and mobile wallets. Our Singapore team restocks and maintains it.",
     targetProgress: 0.97,
   },
 ] as const;
@@ -69,11 +69,11 @@ interface ChoreographySample {
 }
 
 /**
- * Silky 2-layer 3/4 floating-door choreography:
- * - 0.00 -> 0.04: closed hero beat (ONLY Card 01 visible)
- * - 0.04 -> 0.40: smooth parallel glass door glide along 3/4 axis (Card 02 reveals 0.16 -> 0.30)
+ * Hero choreography:
+ * - 0.00 -> 0.04: closed 3/4 hero beat (ONLY Card 01 visible)
+ * - 0.04 -> 0.40: glass door opens on the angled machine (Card 02 reveals 0.16 -> 0.30)
  * - 0.36 -> 0.66: subtle sine hoverDrift keeping Beat 02 feeling alive
- * - 0.62 -> 0.86: parallel door glides cleanly flush shut (Card 03 reveals 0.70 -> 0.84)
+ * - 0.62 -> 0.86: door closes back to the angled closed machine (Card 03 reveals 0.70 -> 0.84)
  * - 0.82 -> 0.96: #2997ff sealed glass polygon, PayNow/NFC beacon & hairline elbow pointer
  */
 function computeChoreography(progress: number): ChoreographySample {
@@ -107,7 +107,7 @@ function computeChoreography(progress: number): ChoreographySample {
 }
 
 /**
- * Pure-black `#000000` Apple keynote hero stage with a pinned 60fps Cycles WebP frame sequence:
+ * Pure-black `#000000` Apple keynote hero stage with a pinned 60-frame canvas scrubber:
  * - Desktop (`>=1024px`, motion enabled): left copy, right machine + cards, and bottom 4-stat bar stay pinned across `280vh`.
  * - Mobile (`<1024px`, motion enabled): editorial intro scrolls naturally above a dedicated `260vh` sticky track that pins the machine + appearing message cards cleanly inside `calc(100svh - 52px)`.
  * - Messages 01 -> 02 -> 03 genuinely appear one by one from `opacity: 0` as the user scrolls.
@@ -522,7 +522,7 @@ export function StickyHeroStage({
     >
       {/* Single-DOM Responsive 2-Column Layout: desktop pins both columns; mobile scrolls intro above pinned 260vh machine track */}
       <div
-        className={`mx-auto max-w-[1200px] px-[22px] lg:grid lg:grid-cols-[minmax(0,0.76fr)_minmax(0,1.24fr)] lg:gap-8 xl:gap-10 ${
+        className={`mx-auto max-w-[1200px] px-[22px] lg:grid lg:grid-cols-[minmax(0,0.76fr)_minmax(0,1.24fr)] lg:gap-8 xl:max-w-[1360px] xl:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] xl:gap-8 ${
           reducedMotion ? "py-10 sm:py-14 lg:py-12" : "lg:min-h-[calc(280vh-108px)]"
         }`}
       >
@@ -589,7 +589,7 @@ export function StickyHeroStage({
           >
             <div
               ref={stageContainerRef}
-              className="relative grid min-w-0 items-center gap-3 sm:grid-cols-[minmax(0,1.16fr)_minmax(0,0.84fr)] sm:gap-6"
+              className="relative grid min-w-0 items-center gap-3 sm:grid-cols-[minmax(0,1.16fr)_minmax(0,0.84fr)] sm:gap-6 xl:grid-cols-[minmax(0,1.55fr)_minmax(0,0.72fr)] xl:gap-5"
             >
               {/* Left Sub-Column: Pinned 3/4 Vending Machine (stays fixed on screen while scrolling) */}
               <div className="relative z-10 min-w-0 overflow-visible">

@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!segment) return {};
 
   return {
-    title: `${segment.title} vending Singapore`,
+    title: segment.metaTitle,
     description: segment.blurb,
     alternates: { canonical: `/for/${segment.slug}` },
     openGraph: {
@@ -82,13 +82,13 @@ export default async function SegmentLandingPage({ params }: Props) {
                   {segment.cta}
                 </a>
                 <a href="#segment-walk" className="apple-btn-secondary-dark">
-                  Pick a walk slot
+                  Book a site visit
                 </a>
                 <Link
                   href="/#site-fit"
                   className="apple-link-dark inline-flex min-h-[44px] items-center gap-1 px-2 text-[17px] font-normal leading-[1.24] tracking-[-0.022em]"
                 >
-                  <span>Take site-fit quiz</span>
+                  <span>Check if your site fits</span>
                   <span aria-hidden="true">›</span>
                 </Link>
               </div>
@@ -104,7 +104,7 @@ export default async function SegmentLandingPage({ params }: Props) {
                   <div className="apple-product-shadow overflow-hidden rounded-[11px] bg-[#000000]">
                     <Image
                       src="/brand/stockpoint-mascot.jpg"
-                      alt="StockPoint mascot — friendly cashless combo vending machine"
+                      alt="StockPoint mascot, a friendly cashless snack and drink machine"
                       width={1024}
                       height={1024}
                       priority
@@ -114,7 +114,7 @@ export default async function SegmentLandingPage({ params }: Props) {
                   </div>
                   <figcaption className="mt-3.5 flex items-center justify-between gap-3 px-0.5 text-[12px] font-normal leading-[1.3] tracking-[-0.01em] text-[#cccccc]">
                     <span className="font-semibold text-[#ffffff]">
-                      6-tray snack &amp; drink combo
+                      Snack and drink shelves
                     </span>
                     <span className="text-[#2997ff]">13A plug · Cashless</span>
                   </figcaption>
@@ -133,7 +133,7 @@ export default async function SegmentLandingPage({ params }: Props) {
               {segment.title}
             </p>
             <h2 className="apple-display-lg mt-2 text-[#1d1d1f]">
-              Why hosts in this segment choose StockPoint
+              Why this works for your site
             </h2>
           </div>
 
@@ -181,11 +181,12 @@ export default async function SegmentLandingPage({ params }: Props) {
               On-site check
             </p>
             <h2 className="apple-display-lg mt-2 text-[#1d1d1f]">
-              Book a 20-minute site walk
+              Book a 20-minute site visit
             </h2>
             <p className="mt-4 text-[17px] font-normal leading-[1.47] tracking-[-0.022em] text-[#333333]">
-              We’ll confirm power, clearance, and foot traffic for{" "}
-              {segment.title.toLowerCase()} placements.
+              Book a 20-minute visit on a Tuesday to Thursday afternoon. We
+              will check the power point, the sheltered space, and how people
+              move through the area.
             </p>
             <div className="mt-7">
               <a
@@ -222,8 +223,7 @@ export default async function SegmentLandingPage({ params }: Props) {
                 Request a free trial
               </h2>
               <p className="mt-4 text-[17px] font-normal leading-[1.47] tracking-[-0.022em] text-[#333333]">
-                Prefills your segment so our CRM and nurture sequence start on
-                the right track.
+                Tell us about your site and we’ll get in touch with the next steps.
               </p>
               <p className="mt-4 text-[14px] font-normal leading-[1.43] tracking-[-0.015em] text-[#7a7a7a]">
                 Prefer direct chat?{" "}
@@ -255,10 +255,10 @@ export default async function SegmentLandingPage({ params }: Props) {
           {/* 6-pill segment switcher strip */}
           <div className="mt-16 border-t border-[#e0e0e0] pt-10">
             <p className="text-[14px] font-semibold leading-[1.29] tracking-[-0.016em] text-[#1d1d1f]">
-              Explore other host segments
+              Other kinds of sites we work with
             </p>
             <nav
-              aria-label="Host segments"
+              aria-label="Other kinds of sites"
               className="mt-4 flex flex-wrap gap-2.5"
             >
               {segmentLandings.map((item) => {

@@ -182,9 +182,9 @@ export const VendingMachineCutaway = forwardRef<
     <div
       className={`relative mx-auto flex w-full items-center justify-center overflow-visible select-none ${className}`}
     >
-      {/* Aspect-locked 3:4 studio frame — sized compactly on mobile so pinned machine + all 3 cards fit 100svh */}
+      {/* Aspect-locked 3:4 studio frame. Sized so the 720px source stays readable. */}
       <div
-        className="relative mx-auto w-full overflow-visible max-w-[min(100%,248px,28.5svh)] sm:max-w-[min(100%,340px,36svh)] lg:max-w-[min(100%,375px,45vh)]"
+        className="vending-cutaway-frame relative mx-auto w-full overflow-visible"
         style={{
           aspectRatio: `${width} / ${height}`,
         }}
@@ -194,7 +194,7 @@ export const VendingMachineCutaway = forwardRef<
         <img
           ref={posterRef}
           src={VENDING_FRAMES.getFrameSrc(0)}
-          alt="StockPoint 6-tray cashless smart vending machine"
+          alt="StockPoint cashless snack and drink machine"
           width={width}
           height={height}
           loading="eager"

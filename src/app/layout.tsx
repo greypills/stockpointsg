@@ -15,17 +15,15 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — Free vending machine placement Singapore`,
+    default: `${site.name} — Snack and drink vending in Singapore`,
     template: `%s · ${site.name}`,
   },
   description: site.description,
   applicationName: site.name,
   keywords: [
-    "vending machine Singapore",
-    "free vending machine placement",
-    "office vending Singapore",
-    "school vending machine",
-    "cashless vending Singapore",
+    "snack and drink vending Singapore",
+    "vending machine free trial",
+    "office pantry vending",
     "StockPoint",
     "Stockpoint Pte Ltd",
   ],
@@ -35,12 +33,12 @@ export const metadata: Metadata = {
     locale: "en_SG",
     url: site.url,
     siteName: site.name,
-    title: `${site.name} — Free vending placement · Singapore`,
+    title: `${site.name} — A vending machine for your site, with zero setup cost`,
     description: site.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} — Free vending placement · Singapore`,
+    title: `${site.name} — A vending machine for your site, with zero setup cost`,
     description: site.description,
   },
   robots: {
@@ -92,9 +90,9 @@ const jsonLd = {
       ],
       makesOffer: {
         "@type": "Offer",
-        name: "Free trial vending machine placement",
+        name: "Free trial of a snack and drink machine",
         description:
-          "Free-trial cashless combo vending for Singapore host sites — install, stock, restock, and maintenance included.",
+          "A free trial for qualifying sites in Singapore, with installation, stocking, restocking, maintenance and utilities included.",
         price: "0",
         priceCurrency: "SGD",
         availability: "https://schema.org/InStock",
