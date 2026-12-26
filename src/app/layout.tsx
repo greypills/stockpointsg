@@ -15,7 +15,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — Snack & drink vending machines, Singapore`,
+    default: `${site.name} — Snack and drink vending machine Singapore`,
     template: `%s · ${site.name}`,
   },
   description: site.description,
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     "vending machine free trial Singapore",
     "office pantry vending machine",
     "gym vending machine Singapore",
-    "school vending machine nut-free",
+    "school vending machine Singapore",
     "dormitory vending machine Singapore",
     "fully managed vending Singapore",
     "StockPoint",
@@ -97,7 +97,7 @@ const jsonLd = {
         "@type": "Offer",
         name: "Free trial of a snack and drink vending machine",
         description:
-          "A free trial of a cashless snack and chilled-drink combo vending machine in Singapore, with installation, stocking, restocking and maintenance included.",
+          "A free trial of a cashless snack and drink vending machine for qualifying sites in Singapore, with installation, stocking, restocking, maintenance and utilities included.",
         price: "0",
         priceCurrency: "SGD",
         availability: "https://schema.org/InStock",

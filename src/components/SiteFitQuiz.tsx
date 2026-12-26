@@ -458,7 +458,7 @@ export function SiteFitQuiz() {
 
           <div className="flex flex-wrap items-center gap-3 pt-1">
             <a href="#book-walk" className={PRIMARY_BTN_CLASS}>
-              Book a site walk
+              Book a site visit
             </a>
             <button
               type="button"

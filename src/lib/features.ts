@@ -45,7 +45,7 @@ export const quizSteps = [
     options: [
       { value: "ready", label: "Yes, ready now" },
       { value: "minor-works", label: "Yes, minor works" },
-      { value: "unsure", label: "Unsure — need a walk" },
+      { value: "unsure", label: "Unsure — need a visit" },
       { value: "not-yet", label: "Not yet" },
     ],
   },
@@ -73,10 +73,10 @@ export function scoreQuizFit(answers: QuizAnswerMap): {
 
   if (traffic === "under-100" || readiness === "not-yet") {
     return {
-      label: "Borderline — a site walk helps confirm fit",
+      label: "Borderline — a site visit helps confirm fit",
       tone: "borderline",
       nextStep:
-        "Book a short site walk or WhatsApp us with photos of the spot.",
+        "Book a 20-minute site visit or WhatsApp us with photos of the spot.",
     };
   }
 
@@ -86,7 +86,7 @@ export function scoreQuizFit(answers: QuizAnswerMap): {
         label: "Strong fit",
         tone: "strong",
         nextStep:
-          "Request a free trial — we’ll line up a site check and curated menu.",
+          "Request a free trial — we’ll line up a site visit and a starting menu.",
       };
     }
   }
@@ -95,7 +95,7 @@ export function scoreQuizFit(answers: QuizAnswerMap): {
     label: "Promising — confirm on site",
     tone: "promising",
     nextStep:
-      "Share contact details so we can schedule a walk and send overview + menu PDFs.",
+      "Share contact details so we can arrange a site visit and send the overview and menu PDFs.",
   };
 }
 
@@ -165,51 +165,51 @@ export const segmentLandings: SegmentLanding[] = [
     navLabel: "Sports & gyms",
     title: "Sports, leisure & gyms",
     metaTitle: "Gym vending machine Singapore",
-    headline: "Cold drinks and recovery snacks, right off the court.",
+    headline: "Cold drinks and snacks, right off the court.",
     blurb:
-      "A gym vending machine for studios, courts, climbing walls and sports halls in Singapore, stocked around your class and booking times.",
+      "A gym vending machine for studios, courts, climbing walls and sports halls in Singapore. We install, restock and maintain it. For qualifying sites.",
     proof: "Typical spots: reception, the corridor to the courts, spectator areas",
     bullets: [
-      "Isotonic drinks, water and protein snacks where members already walk past",
-      "Fully cashless, so there’s no till and no staffed counter",
-      "A free trial, so you see what members actually buy",
+      "Members can pick up water, isotonic drinks and snacks on the way to and from the courts, without a staffed counter.",
+      "Checkout is cashless, so your team does not run a till or keep small change.",
+      "A free trial lets you see what members actually buy, with zero setup cost for qualifying sites.",
     ],
     siteTypeValue: "sports-leisure-gym",
-    cta: "Match a sports site",
+    cta: "Request a free trial",
   },
   {
     slug: "hotels-coliving",
     navLabel: "Hotels & co-living",
-    title: "Hotels & co-living",
-    metaTitle: "Vending machine for hotels & co-living, Singapore",
+    title: "Hotels, condominiums & co-living",
+    metaTitle: "Vending machine for hotels, condos & co-living, Singapore",
     headline: "A late-night snack, without a late-night shop.",
     blurb:
-      "A cashless snack and drink vending machine for hotels, serviced residences and co-living spaces. Guests get it any hour, and your ops team doesn’t have to run it.",
+      "A cashless snack and drink vending machine for condominiums, hotels, serviced residences and co-living spaces in Singapore. Residents can buy at any hour, and your team does not have to run it.",
     proof: "Typical spots: lift lobbies, clubhouses, mail rooms, side lobbies",
     bullets: [
-      "Around-the-clock access with no night-shift staffing",
-      "A menu tuned to short-stay guests and long-stay residents",
-      "We handle stocking, restocking and machine care",
+      "Residents and guests can get a snack or cold drink outside shop hours, with no night-shift staffing.",
+      "We agree a starting mix for your site, then adjust it from what people actually buy.",
+      "A Singapore team you can WhatsApp handles stocking, restocking and repairs.",
     ],
     siteTypeValue: "hotel-coliving",
-    cta: "See hospitality model",
+    cta: "Request a free trial",
   },
   {
     slug: "schools",
     navLabel: "Schools",
     title: "Schools & campuses",
-    metaTitle: "School vending machine Singapore, nut-free menus",
-    headline: "After-CCA hunger, sorted.",
+    metaTitle: "School vending machine Singapore",
+    headline: "Hungry after CCA? Sorted.",
     blurb:
-      "A school vending machine with healthier snacks and chilled drinks where students already gather, with nut-free menus when your school needs them.",
+      "A school vending machine with snacks and chilled drinks where students already gather. We install, restock and maintain it. For qualifying school sites in Singapore.",
     proof: "Typical spots: covered walkways, CCA blocks, boarding houses",
     bullets: [
-      "Nut-free and less-sugar menus from day one",
-      "No canteen overtime or extra F&B staff",
-      "A free trial so your estates team can judge the fit",
+      "Students can pick up a snack or cold drink after CCA, without keeping the canteen open.",
+      "If your school needs a nut-free or less-sugar mix, we can set that with you.",
+      "Your estates team can judge the fit on a free trial, with zero setup cost for qualifying sites.",
     ],
     siteTypeValue: "school",
-    cta: "Check school site fit",
+    cta: "Request a free trial",
   },
   {
     slug: "dorms",
@@ -218,15 +218,15 @@ export const segmentLandings: SegmentLanding[] = [
     metaTitle: "Dormitory & hostel vending machine Singapore",
     headline: "Something to eat when residents get back late.",
     blurb:
-      "A dormitory vending machine with snacks and chilled drinks for hostels and resident floors, there after the canteen closes and no extra work for your ops team.",
+      "A dormitory vending machine with snacks and chilled drinks for hostels and dorms in Singapore, there after the canteen closes. Your ops team does not have to run it.",
     proof: "Typical spots: common rooms, lift lobbies, pantry corridors",
     bullets: [
-      "Restocked around residents’ shift patterns",
-      "Cashless payments that work for international residents",
-      "A local team you can reach on WhatsApp",
+      "Residents can get snacks and cold drinks after the canteen closes, including on late returns.",
+      "Cashless payment works for residents who do not carry coins.",
+      "A Singapore team you can WhatsApp looks after restocking and repairs.",
     ],
     siteTypeValue: "dorm-hostel",
-    cta: "Talk dorm placement",
+    cta: "Request a free trial",
   },
   {
     slug: "offices",
@@ -235,15 +235,15 @@ export const segmentLandings: SegmentLanding[] = [
     metaTitle: "Office pantry vending machine Singapore",
     headline: "A stocked office pantry, minus the pantry run.",
     blurb:
-      "A snack and chilled-drink vending machine for CBD offices and business parks. We stock it, clean it and fix it, and you can try it free first.",
+      "An office pantry vending machine for CBD offices and business parks in Singapore. We stock it, clean it and fix it, and qualifying sites can try it free first.",
     proof: "Typical spots: pantries, lift lobbies, floors that work late",
     bullets: [
-      "Covers early starts, late meetings and weekend shifts",
-      "Cashless checkout with PayNow, cards and mobile wallets",
-      "A free trial first, so you judge it on real use",
+      "Staff can get a snack or cold drink for early starts, late meetings and weekend work.",
+      "Checkout is cashless with PayNow, cards and mobile wallets, so nobody needs coins.",
+      "You can try it free first and judge it on real use, with utilities covered during the trial.",
     ],
     siteTypeValue: "office-business-park",
-    cta: "Book an office walk",
+    cta: "Request a free trial",
   },
   {
     slug: "industrial",
@@ -252,15 +252,15 @@ export const segmentLandings: SegmentLanding[] = [
     metaTitle: "Warehouse & factory vending machine Singapore",
     headline: "A break-room vending machine that keeps up with your shifts.",
     blurb:
-      "Snacks and chilled drinks for warehouses, factories and logistics hubs, restocked and maintained so your team never has to look after the machine.",
+      "Snacks and chilled drinks for warehouses, factories and logistics sites in Singapore. We restock and maintain the machine, so your team does not have to look after it.",
     proof: "Typical spots: canteen annexes, rest areas, gatehouse corridors",
     bullets: [
-      "Stocked for shift-change rushes",
-      "We handle restocking and repairs",
-      "A free trial before any longer arrangement",
+      "Break areas stay stocked around shift changes, so people can grab a snack or cold drink between jobs.",
+      "Restocking and repairs stay with us. Repair response is 24–48 hours.",
+      "A free trial comes first for qualifying sites, with zero setup cost and utilities covered.",
     ],
     siteTypeValue: "industrial-logistics",
-    cta: "Check industrial fit",
+    cta: "Request a free trial",
   },
 ];
 

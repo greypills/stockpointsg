@@ -22,7 +22,7 @@ import {
 } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Snack & drink vending machine Singapore, free trial",
+  title: "Snack and drink vending machine Singapore, free trial",
   description: site.description,
   keywords: [
     "snack and drink vending machine Singapore",
@@ -49,13 +49,12 @@ export default function HomePage() {
       {/* 1. Dark Keynote Hero Stage (#top, #000000) */}
       <StickyHeroStage
         eyebrow={site.tagline}
-        headline={"Snacks.\nCold drinks.\nFree to try."}
-        subheadline="A fully managed snack and drink vending machine for offices, schools, gyms and dorms in Singapore. We deliver it, stock it and look after it."
+        headline="A vending machine for your site, with zero setup cost."
+        subheadline="Snacks and cold drinks, cashless. We install, restock and maintain it, and the free trial covers utilities. For qualifying sites in Singapore."
         primaryCta={{ label: "Request a free trial", href: "#contact" }}
         secondaryCta={{
-          label: `WhatsApp ${site.whatsappShort}`,
-          href: whatsappHref(),
-          external: true,
+          label: "Book a site visit",
+          href: "#book-walk",
         }}
         metaNote={`${site.legalName} · Singapore`}
         stats={highlights}
@@ -65,10 +64,10 @@ export default function HomePage() {
       <section className="apple-tile-light py-20 sm:py-28 lg:py-32">
         <div className="apple-container">
           <KineticTextReveal
-            eyebrow="One machine, two jobs"
+            eyebrow="What a qualifying site needs"
             tone="light"
-            text="Healthier snacks on top. Drinks chilled to 4°C below. Pay by card or PayNow, and leave the restocking to a team based right here in Singapore."
-            highlightWords={["snacks", "4°C", "PayNow", "Singapore"]}
+            text="A small indoor or sheltered space, a standard 13A power point, and access for restocking during operating hours."
+            highlightWords={["sheltered", "13A", "restocking"]}
           />
         </div>
       </section>
@@ -82,7 +81,7 @@ export default function HomePage() {
           <ScrollScrubTimeline
             eyebrow="Simple rollout"
             title="How the free trial works"
-            subtitle="Four steps from a first chat to a stocked machine your people actually use."
+            subtitle="Four steps from a first chat to a stocked machine on your site."
             steps={rolloutSteps}
             tone="dark"
           />
@@ -97,14 +96,14 @@ export default function HomePage() {
         <div className="apple-container-wide">
           <div className="max-w-2xl">
             <p className="text-[14px] font-semibold leading-[1.29] tracking-[-0.016em] text-[#0066cc]">
-              Why host with StockPoint
+              Why sites choose StockPoint
             </p>
             <h2 className="apple-display-lg mt-2 text-[#1d1d1f]">
               What your site gets
             </h2>
             <p className="mt-3 text-[17px] font-normal leading-[1.47] tracking-[-0.022em] text-[#333333] sm:text-[19px]">
-              A managed vending service that works like a local partner, not a
-              machine dropped off and forgotten.
+              We install, restock and maintain the machine. Your team does not
+              have to run it.
             </p>
           </div>
 
@@ -143,14 +142,14 @@ export default function HomePage() {
               Across Singapore
             </p>
             <h2 className="apple-display-lg mt-2 text-[#ffffff]">
-              Who we work with
+              Sites we work with in Singapore
             </h2>
             <p className="mt-3 text-[17px] font-normal leading-[1.47] tracking-[-0.022em] text-[#cccccc] sm:text-[19px]">
-              Facility, estate, leasing and admin managers use StockPoint for
+              Facilities, estate, school and admin managers use StockPoint for
               staff, students, members and residents. Open the page for your
-              kind of site, or take the{" "}
+              kind of site, or{" "}
               <a href="#site-fit" className="apple-link-dark">
-                site-fit quiz
+                check if your site fits
               </a>
               .
             </p>
@@ -199,11 +198,12 @@ export default function HomePage() {
               Not sure yet?
             </p>
             <h2 className="apple-display-lg mt-2 text-[#1d1d1f]">
-              Check fit or book a walk
+              Check if your site fits, or book a 20-minute visit (Tue to Thu
+              afternoons).
             </h2>
             <p className="mt-3 text-[17px] font-normal leading-[1.47] tracking-[-0.022em] text-[#333333] sm:text-[19px]">
-              Answer four quick questions to see if your spot suits a machine,
-              or pick a Tue–Thu afternoon slot for a 20-minute site walk.
+              Answer four short questions, or pick a Tuesday to Thursday
+              afternoon slot and we will look at the space and power point.
             </p>
           </div>
 
@@ -219,15 +219,15 @@ export default function HomePage() {
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div className="max-w-2xl">
               <p className="text-[14px] font-semibold leading-[1.29] tracking-[-0.016em] text-[#0066cc]">
-                Tailored to your foot traffic
+                Snacks and chilled drinks
               </p>
               <h2 className="apple-display-lg mt-2 text-[#1d1d1f]">
                 Sample menu preview
               </h2>
               <p className="mt-3 text-[17px] font-normal leading-[1.47] tracking-[-0.022em] text-[#333333] sm:text-[19px]">
-                Every machine gets its own mix of snacks and chilled drinks,
-                adjusted as we learn what sells. Nut-free and less-sugar menus
-                can be set from day one.
+                Each machine gets a mix of snacks and chilled drinks, adjusted
+                as we learn what sells. If your site needs a nut-free mix, we
+                can talk that through.
               </p>
             </div>
             <div className="shrink-0">
@@ -315,9 +315,9 @@ export default function HomePage() {
                     One-page company overview
                   </h3>
                   <p className="mt-2.5 text-[17px] font-normal leading-[1.47] tracking-[-0.022em] text-[#cccccc]">
-                    How the free trial works, what the 6-tray cashless machine
-                    needs, and how we roll it out. Ready to share with
-                    facilities and leasing teams.
+                    How the free trial works, what a qualifying site needs, and
+                    how we roll it out. Ready to share with facilities and
+                    admin teams.
                   </p>
                 </div>
                 <div className="mt-6">
@@ -343,7 +343,8 @@ export default function HomePage() {
                   </h3>
                   <p className="mt-2.5 text-[17px] font-normal leading-[1.47] tracking-[-0.022em] text-[#cccccc]">
                     The kind of snacks and chilled drinks we stock, including
-                    nut-free and healthier-choice options from day one.
+                    less-sugar picks. Nut-free mixes can be discussed if your
+                    site needs them.
                   </p>
                 </div>
                 <div className="mt-6">
@@ -369,7 +370,7 @@ export default function HomePage() {
               Common questions
             </p>
             <h2 className="apple-display-lg mt-2 text-[#1d1d1f]">
-              Vending machine FAQ
+              Snack and drink vending machine FAQ
             </h2>
           </div>
 
@@ -411,12 +412,12 @@ export default function HomePage() {
               Request a free trial
             </h2>
             <p className="mt-4 text-[17px] font-normal leading-[1.47] tracking-[-0.022em] text-[#333333]">
-              Tell us about your site and roughly how many people pass the
-              spot. We’ll reply from{" "}
+              Tell us about your site and we’ll get in touch. You can also
+              message us on WhatsApp, or email{" "}
               <a href={`mailto:${site.email}`} className="apple-link">
                 {site.email}
-              </a>{" "}
-              to set up a quick site check, or you can message us on WhatsApp.
+              </a>
+              .
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -455,11 +456,10 @@ export default function HomePage() {
 
       <FloatingStickyBar
         label="Snack & drink vending · free trial"
-        primaryCta={{ label: "Free trial", href: "#contact" }}
+        primaryCta={{ label: "Request a free trial", href: "#contact" }}
         secondaryCta={{
-          label: "WhatsApp",
-          href: whatsappHref(),
-          external: true,
+          label: "Book a site visit",
+          href: "#book-walk",
         }}
       />
     </>
