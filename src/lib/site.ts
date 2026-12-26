@@ -7,14 +7,14 @@ export const site = {
   legalName: "Stockpoint Pte. Ltd.",
   tagline: "Snack & drink vending · Singapore",
   description:
-    "A snack and drink vending machine for qualifying sites in Singapore. Zero setup cost, cashless, restocked and maintained by a local team. Free trial covers utilities.",
+    "A snack and drink machine for qualifying sites in Singapore. Zero setup cost, cashless checkout, restocked and maintained by a local team. The free trial covers utilities.",
   url: rawSiteUrl,
   email: "stockpointsg@gmail.com",
   whatsapp: "6597961116",
   whatsappDisplay: "+65 9796 1116",
   whatsappShort: "9796 1116",
   defaultWhatsAppMessage:
-    "Hi StockPoint — I’d like to ask about a free trial for our site.",
+    "Hi StockPoint, I’d like to ask about a free trial for our site.",
   docs: {
     overview: {
       href: "/docs/Stockpoint_One_Page_Overview.pdf",
@@ -46,13 +46,13 @@ export const nav = [
 export const highlights = [
   { value: "$0", label: "Setup for qualifying sites" },
   { value: "Shelves", label: "Snacks and cold drinks" },
-  { value: "13A", label: "Standard power point" },
+  { value: "13A", label: "Always-on power point" },
   { value: "100%", label: "Cashless: cards, PayNow, wallets" },
 ] as const;
 
 export const siteTypes = [
   { value: "sports-leisure-gym", label: "Sports / leisure / gym / studio" },
-  { value: "hotel-coliving", label: "Hotel / serviced residence / co-living" },
+  { value: "hotel-coliving", label: "Condo / hotel / serviced residence / co-living" },
   { value: "school", label: "School / campus" },
   { value: "dorm-hostel", label: "Dorm / hostel" },
   { value: "office-business-park", label: "CBD office / business park" },
@@ -122,37 +122,37 @@ export const menuCategories = {
   snacks: [
     {
       name: "Less-sugar picks",
-      detail: "Baked chips, nuts and seeds, or nut-free swaps if your site asks for them",
+      detail: "Baked chips, nuts and seeds, or nut-free swaps if your site asks for them.",
     },
     {
       name: "Local favourites",
-      detail: "Familiar Singapore snacks that sell steadily through the week",
+      detail: "Familiar Singapore snacks people already know.",
     },
     {
       name: "Protein & energy bars",
-      detail: "For after a workout or a mid-afternoon break",
+      detail: "For after a workout or a mid-afternoon break.",
     },
     {
       name: "Everyday classics",
-      detail: "Crisps, biscuits and savoury bites people reach for between meetings",
+      detail: "Crisps, biscuits and savoury bites people reach for between meetings.",
     },
   ],
   drinks: [
     {
       name: "Chilled soft drinks & water",
-      detail: "Still, sparkling and classic cans, kept cold",
+      detail: "Still, sparkling and classic cans, kept cold.",
     },
     {
       name: "Less-sugar drinks",
-      detail: "Teas, botanical drinks and low-sugar refreshers",
+      detail: "Teas, botanical drinks and low-sugar refreshers.",
     },
     {
       name: "Ready-to-drink coffee & tea",
-      detail: "Cold cans and bottles for early starts and late shifts",
+      detail: "Cold cans and bottles for early starts and late shifts.",
     },
     {
       name: "Isotonic drinks",
-      detail: "Hydration picks for gyms, studios and sports venues",
+      detail: "Hydration picks for gyms, studios and sports venues.",
     },
   ],
 } as const;
@@ -184,7 +184,7 @@ export const faqs = [
   },
   {
     q: "How often do you restock?",
-    a: "Restocking is scheduled around sales and stock levels. If something needs a repair, we aim to respond within 24–48 hours.",
+    a: "Restocking follows sales and stock levels. There is no fixed cadence. If something needs a repair, we aim to respond within 24–48 hours.",
   },
   {
     q: "How do we end the trial?",
@@ -203,7 +203,7 @@ export const steps = [
   },
   {
     title: "Site visit",
-    copy: "We check the spot, the 13A power point and how people move through the space, so the machine goes where it will be used.",
+    copy: "We check the spot, the always-on 13A power point and how people move through the space, so the machine goes where it will be used.",
   },
   {
     title: "Install",
@@ -230,7 +230,7 @@ export const benefits = [
   },
   {
     title: "A menu that fits your site",
-    copy: "We agree the range with you, then adjust it from what sells. Nut-free mixes can be discussed if your site needs them.",
+    copy: "We agree the range with you, then adjust it from what sells. If you need a nut-free mix, we can talk that through.",
   },
   {
     title: "There when the pantry isn’t",

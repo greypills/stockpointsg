@@ -36,7 +36,7 @@ export function HostTools() {
         <div
           className="inline-flex w-full flex-wrap items-center gap-1 rounded-full border border-black/[0.08] bg-[#f5f5f7] p-1 sm:w-auto sm:flex-nowrap"
           role="tablist"
-          aria-label="Site fit tools"
+          aria-label="Site-fit tools"
         >
           <button
             id="host-tab-quiz"

@@ -104,7 +104,7 @@ export default async function SegmentLandingPage({ params }: Props) {
                   <div className="apple-product-shadow overflow-hidden rounded-[11px] bg-[#000000]">
                     <Image
                       src="/brand/stockpoint-mascot.jpg"
-                      alt="StockPoint mascot — friendly cashless combo vending machine"
+                      alt="StockPoint mascot, a friendly cashless snack and drink machine"
                       width={1024}
                       height={1024}
                       priority
@@ -184,9 +184,9 @@ export default async function SegmentLandingPage({ params }: Props) {
               Book a 20-minute site visit
             </h2>
             <p className="mt-4 text-[17px] font-normal leading-[1.47] tracking-[-0.022em] text-[#333333]">
-              Check if your site fits, or book a 20-minute visit (Tue to Thu
-              afternoons). We will look at the power point, the sheltered
-              space, and where people actually walk.
+              Book a 20-minute visit on a Tuesday to Thursday afternoon. We
+              will check the power point, the sheltered space, and how people
+              move through the area.
             </p>
             <div className="mt-7">
               <a
@@ -223,7 +223,7 @@ export default async function SegmentLandingPage({ params }: Props) {
                 Request a free trial
               </h2>
               <p className="mt-4 text-[17px] font-normal leading-[1.47] tracking-[-0.022em] text-[#333333]">
-                Tell us about your site and we’ll get in touch.
+                Tell us about your site and we’ll get in touch with the next steps.
               </p>
               <p className="mt-4 text-[14px] font-normal leading-[1.43] tracking-[-0.015em] text-[#7a7a7a]">
                 Prefer direct chat?{" "}

@@ -26,7 +26,7 @@ const BEAT_CARDS = [
   {
     num: "01",
     title: "Zero setup cost",
-    body: "For qualifying sites, we deliver, install and stock it. You provide a sheltered spot and a standard 13A power point.",
+    body: "For qualifying sites, we deliver, install and stock it. You provide a sheltered spot, an always-on 13A power point, and access for restocking.",
     targetProgress: 0,
   },
   {

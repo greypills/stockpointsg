@@ -84,7 +84,7 @@ export function SiteWalkBooking({
       next.siteType = "Please choose the closest site type.";
     }
     if (!values.location) {
-      next.location = "Please enter your building name or area.";
+      next.location = "Please share your building name or area.";
     }
     return next;
   }
@@ -125,7 +125,7 @@ export function SiteWalkBooking({
     const siteLabel = getSiteTypeLabel(values.siteType) ?? values.siteType;
 
     const prefilledWhatsApp = whatsappHref(
-      `Hi StockPoint — I’d like to book a site visit.\nPreferred slot: ${slotLabel} (SGT)\nName: ${values.name}\nOrganisation: ${values.organisation}\nSite type: ${siteLabel}\nLocation: ${values.location}${phone ? `\nPhone: ${phone}` : ""}${noteText ? `\nNotes: ${noteText}` : ""}`,
+      `Hi StockPoint, I’d like to book a site visit.\nPreferred slot: ${slotLabel} (SGT)\nName: ${values.name}\nOrganisation: ${values.organisation}\nSite type: ${siteLabel}\nLocation: ${values.location}${phone ? `\nPhone: ${phone}` : ""}${noteText ? `\nNotes: ${noteText}` : ""}`,
     );
 
     try {
@@ -145,7 +145,7 @@ export function SiteWalkBooking({
           website: String(data.get("website") ?? ""),
           message:
             noteText ||
-            `Site visit request for ${slotLabel} (Asia/Singapore). Checklist: power, clearance, foot-traffic path, photo of spot.`,
+            `Site visit request for ${slotLabel} (Asia/Singapore). Please check power, clearance, the walking path, and a photo of the spot.`,
         }),
       });
 
@@ -165,27 +165,27 @@ export function SiteWalkBooking({
         if (payload.code === "UNCONFIGURED") {
           setStatus("unconfigured");
           setMessage(
-            `Booking isn’t configured yet. WhatsApp ${site.whatsappShort} to schedule.`,
+            `Booking isn’t sending yet. WhatsApp ${site.whatsappShort} to arrange a visit.`,
           );
           return;
         }
         setStatus("error");
         setMessage(
           payload.error ??
-            `Something went wrong. WhatsApp ${site.whatsappShort}.`,
+            `Something went wrong. Please WhatsApp ${site.whatsappShort}.`,
         );
         return;
       }
 
       setStatus("success");
       setMessage(
-        `Request sent for ${slotLabel}. We’ll confirm the time by email.`,
+        `We’ve got your request for ${slotLabel}. We’ll confirm the time by email.`,
       );
       form.reset();
     } catch {
       setFallbackWhatsApp(prefilledWhatsApp);
       setStatus("error");
-      setMessage(`Network error. WhatsApp ${site.whatsappShort}.`);
+      setMessage(`We couldn’t send that. Please WhatsApp ${site.whatsappShort}.`);
     }
   }
 
@@ -233,21 +233,21 @@ export function SiteWalkBooking({
                 aria-hidden="true"
                 className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0071e3]"
               />
-              <span>We’ll reply from {site.email} to confirm the slot</span>
+              <span>We’ll reply from {site.email} to confirm the time</span>
             </li>
             <li className="flex items-start gap-2.5">
               <span
                 aria-hidden="true"
                 className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0071e3]"
               />
-              <span>Handy to have: the spot you have in mind and where the nearest power point is</span>
+              <span>Useful to have ready: the spot you have in mind, and the nearest power point</span>
             </li>
             <li className="flex items-start gap-2.5">
               <span
                 aria-hidden="true"
                 className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0071e3]"
               />
-              <span>Can’t make it? Just reply or WhatsApp us to move the slot</span>
+              <span>Can’t make it? Reply or WhatsApp us and we’ll move the time</span>
             </li>
           </ul>
         </div>
@@ -288,7 +288,7 @@ export function SiteWalkBooking({
           Preferred slot (Asia/Singapore)
         </p>
         <p className="mt-1 text-[14px] font-normal leading-[1.43] tracking-[-0.015em] text-[#6e6e73]">
-          Tue to Thu afternoons work best for site visits.
+          Tuesday to Thursday afternoons work best for site visits.
         </p>
         <div className="mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
           {bookingSlots.map((item) => {
@@ -502,7 +502,7 @@ export function SiteWalkBooking({
           id="walk-message"
           name="message"
           maxLength={3000}
-          placeholder="Access instructions, proposed spot, decision-maker joining…"
+          placeholder="Access notes, the proposed spot, or who will join…"
           className={`${inputClass(false)} min-h-[112px] resize-y py-3`}
         />
       </div>

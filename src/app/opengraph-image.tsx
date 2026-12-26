@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "StockPoint — Snack & drink vending machines, Singapore";
+export const alt = "StockPoint — a vending machine for your site, with zero setup cost";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -89,7 +89,7 @@ export default function OpenGraphImage() {
                 letterSpacing: -0.4,
               }}
             >
-              Snacks and cold drinks, free to try on site.
+              A vending machine for your site, with zero setup cost.
             </div>
           </div>
 
@@ -105,9 +105,9 @@ export default function OpenGraphImage() {
               color: "#cccccc",
             }}
           >
-            <span>$0 setup</span>
-            <span>Snack &amp; drink shelves</span>
-            <span>100% cashless</span>
+            <span>Free setup for qualifying sites</span>
+            <span>Snack and drink shelves</span>
+            <span>Cashless</span>
             <span>Run by a Singapore team</span>
           </div>
         </div>
