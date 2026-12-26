@@ -194,7 +194,7 @@ export const VendingMachineCutaway = forwardRef<
         <img
           ref={posterRef}
           src={VENDING_FRAMES.getFrameSrc(0)}
-          alt="StockPoint 6-tray cashless smart vending machine"
+          alt="StockPoint cashless snack and drink vending machine"
           width={width}
           height={height}
           loading="eager"

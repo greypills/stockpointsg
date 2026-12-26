@@ -106,7 +106,7 @@ export default function OpenGraphImage() {
             }}
           >
             <span>$0 setup</span>
-            <span>6-tray combo</span>
+            <span>Snack &amp; drink shelves</span>
             <span>100% cashless</span>
             <span>Run by a Singapore team</span>
           </div>

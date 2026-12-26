@@ -7,7 +7,7 @@ export const site = {
   legalName: "Stockpoint Pte. Ltd.",
   tagline: "Snack & drink vending · Singapore",
   description:
-    "Try a fully managed snack and chilled-drink vending machine at your Singapore office, school, gym or dorm. Free trial, cashless, restocked by a local team.",
+    "A snack and drink vending machine for qualifying sites in Singapore. Zero setup cost, cashless, restocked and maintained by a local team. Free trial covers utilities.",
   url: rawSiteUrl,
   email: "stockpointsg@gmail.com",
   whatsapp: "6597961116",
@@ -44,9 +44,9 @@ export const nav = [
 ] as const;
 
 export const highlights = [
-  { value: "$0", label: "To set up and trial" },
-  { value: "6-tray", label: "Snacks over chilled drinks" },
-  { value: "13A", label: "Normal power point" },
+  { value: "$0", label: "Setup for qualifying sites" },
+  { value: "Shelves", label: "Snacks and cold drinks" },
+  { value: "13A", label: "Standard power point" },
   { value: "100%", label: "Cashless: cards, PayNow, wallets" },
 ] as const;
 
@@ -84,25 +84,25 @@ export const segments: ReadonlyArray<{
     slug: "sports",
     siteType: "sports-leisure-gym",
     title: "Sports, leisure & gyms",
-    copy: "Gyms, studios, courts and bouldering halls that want cold drinks and recovery snacks where members already walk past.",
+    copy: "Gyms, studios, courts and sports halls that want cold drinks and snacks where members already walk past.",
   },
   {
     slug: "hotels-coliving",
     siteType: "hotel-coliving",
-    title: "Hotels & co-living",
-    copy: "Serviced residences and co-living spaces where guests want a snack or a cold drink at any hour, without a staffed shop.",
+    title: "Hotels, condominiums & co-living",
+    copy: "Condominiums, serviced residences and co-living spaces where residents want a snack or a cold drink without a staffed shop.",
   },
   {
     slug: "schools",
     siteType: "school",
     title: "Schools & campuses",
-    copy: "International schools, JCs, ITEs, polys, universities and private schools, with nut-free menus where needed.",
+    copy: "Schools and campuses that want snacks and chilled drinks where students already gather, including after CCA.",
   },
   {
     slug: "dorms",
     siteType: "dorm-hostel",
     title: "Dorms & hostels",
-    copy: "Hostels and resident floors where people get back late and the canteen is already shut.",
+    copy: "Hostels and dorms where people get back late and the canteen is already shut.",
   },
   {
     slug: "offices",
@@ -114,23 +114,23 @@ export const segments: ReadonlyArray<{
     slug: "industrial",
     siteType: "industrial-logistics",
     title: "Industrial & logistics",
-    copy: "Warehouses, factories and logistics hubs with break areas that run on shift patterns.",
+    copy: "Warehouses, factories and logistics sites with break areas that run on shift patterns.",
   },
 ];
 
 export const menuCategories = {
   snacks: [
     {
-      name: "Healthier bites & less-sugar picks",
-      detail: "Baked chips, nuts and seeds (or nut-free swaps), and lighter options",
+      name: "Less-sugar picks",
+      detail: "Baked chips, nuts and seeds, or nut-free swaps if your site asks for them",
     },
     {
       name: "Local favourites",
-      detail: "Familiar Singapore snacks that sell steadily all week",
+      detail: "Familiar Singapore snacks that sell steadily through the week",
     },
     {
       name: "Protein & energy bars",
-      detail: "For after a workout or the mid-afternoon slump",
+      detail: "For after a workout or a mid-afternoon break",
     },
     {
       name: "Everyday classics",
@@ -140,18 +140,18 @@ export const menuCategories = {
   drinks: [
     {
       name: "Chilled soft drinks & water",
-      detail: "Still, sparkling and classic cans, kept cold around the clock",
+      detail: "Still, sparkling and classic cans, kept cold",
     },
     {
-      name: "Less-sugar & functional drinks",
-      detail: "Healthier-choice teas, botanical drinks and low-sugar refreshers",
+      name: "Less-sugar drinks",
+      detail: "Teas, botanical drinks and low-sugar refreshers",
     },
     {
       name: "Ready-to-drink coffee & tea",
       detail: "Cold cans and bottles for early starts and late shifts",
     },
     {
-      name: "Isotonic & recovery drinks",
+      name: "Isotonic drinks",
       detail: "Hydration picks for gyms, studios and sports venues",
     },
   ],
@@ -160,31 +160,39 @@ export const menuCategories = {
 export const faqs = [
   {
     q: "What does it cost us?",
-    a: "Nothing to start. The free trial covers delivery, installation, stocking, restocking, maintenance and the machine’s power. If it works well for your site, we’ll talk through keeping it in place.",
+    a: "Nothing to set up, for qualifying sites. The free trial covers delivery, installation, stocking, restocking, maintenance and utilities. If it works well, revenue share is open for discussion.",
+  },
+  {
+    q: "Who can have a machine?",
+    a: "Qualifying sites in Singapore, such as offices, schools, condominiums, sports venues, hostels or dorms, and industrial sites. You need a small indoor or sheltered space, out of rain and direct sun, a standard always-on 13A power point, and access for restocking and maintenance during operating hours. There is no fixed minimum headcount or footfall.",
   },
   {
     q: "How much space and power do we need?",
-    a: "Floor space for one 6-tray snack and drink combo machine, plus a normal 13A power point nearby. We confirm the spot during a short site check.",
+    a: "Floor space for one snack and drink machine, a small indoor or sheltered spot out of rain and direct sun, and a standard always-on 13A power point nearby. We confirm the spot on a short site visit.",
+  },
+  {
+    q: "How long is the free trial?",
+    a: "The trial length is flexible. It is usually 1 to 6 months, agreed with you for your site.",
   },
   {
     q: "What can people pay with?",
-    a: "Cards, PayNow and mobile wallets. The machine is fully cashless, so there’s no coin box to empty and nobody needs small change.",
+    a: "Cards, PayNow and mobile wallets. The machine is cashless, so there is no coin box to empty.",
   },
   {
     q: "What does the machine sell?",
-    a: "Packaged snacks and chilled drinks only. We agree the starting mix with you, including healthier and less-sugar picks, then adjust it from what actually sells.",
+    a: "Packaged snacks and chilled drinks. We agree the starting mix with you, then adjust it from what sells.",
   },
   {
     q: "How often do you restock?",
-    a: "On a schedule set around your foot traffic, then fine-tuned from sales and your feedback so the popular items don’t run out.",
+    a: "Restocking is scheduled around sales and stock levels. If something needs a repair, we aim to respond within 24–48 hours.",
   },
   {
-    q: "Is there a long contract?",
-    a: "No lock-in to start. You try the machine first, and we only discuss anything longer once you’re happy with how it’s going.",
+    q: "How do we end the trial?",
+    a: "Either party can end the trial with 1 month’s notice. There are no fees or penalties. StockPoint removes the machine at its own cost.",
   },
   {
     q: "Can we change the menu?",
-    a: "Yes. Each menu is set for your site and changed as we learn what people buy. Special needs, like nut-free for schools, are part of the conversation from day one.",
+    a: "Yes. We set the menu for your site and change it as we learn what people buy. If you need a nut-free mix, we can talk that through with you.",
   },
 ] as const;
 
@@ -194,12 +202,12 @@ export const steps = [
     copy: "Tell us about your site, who uses it, and anything the menu needs to avoid.",
   },
   {
-    title: "Site check",
-    copy: "We look at the spot, the power point and the foot traffic, so the machine goes where people actually pass.",
+    title: "Site visit",
+    copy: "We check the spot, the 13A power point and how people move through the space, so the machine goes where it will be used.",
   },
   {
     title: "Install",
-    copy: "We deliver, install and fill it with a mix of snacks and chilled drinks picked for your site.",
+    copy: "We deliver, install and fill the snack and drink shelves with a mix picked for your site.",
   },
   {
     title: "We run it",
@@ -209,12 +217,12 @@ export const steps = [
 
 export const benefits = [
   {
-    title: "Free trial, nothing upfront",
-    copy: "We install and run the machine so you can judge it on real use, not a sales pitch.",
+    title: "Free trial, zero setup cost",
+    copy: "For qualifying sites, we install and run the machine so you can judge it on real use. The free trial covers utilities.",
   },
   {
     title: "Fully managed vending",
-    copy: "Stocking, restocking, cleaning and repairs stay with us. Your team never has to look after it.",
+    copy: "Stocking, restocking, cleaning and repairs stay with us. Your team does not have to look after the machine.",
   },
   {
     title: "Cashless checkout",
@@ -222,14 +230,14 @@ export const benefits = [
   },
   {
     title: "A menu that fits your site",
-    copy: "We agree the range with you, then adjust it from what sells, including nut-free menus for schools.",
+    copy: "We agree the range with you, then adjust it from what sells. Nut-free mixes can be discussed if your site needs them.",
   },
   {
     title: "There when the pantry isn’t",
     copy: "Snacks and cold drinks for early starts, late shifts and weekends, whenever your space is open.",
   },
   {
-    title: "A local team on WhatsApp",
-    copy: "Message the Singapore team that runs your machine directly. No call centre, no ticket queue.",
+    title: "A Singapore team you can WhatsApp",
+    copy: "Message the Singapore team that runs your machine. You deal with people here, on WhatsApp.",
   },
 ] as const;

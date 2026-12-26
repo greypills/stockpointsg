@@ -125,7 +125,7 @@ export function SiteWalkBooking({
     const siteLabel = getSiteTypeLabel(values.siteType) ?? values.siteType;
 
     const prefilledWhatsApp = whatsappHref(
-      `Hi StockPoint — I’d like to book a site walk.\nPreferred slot: ${slotLabel} (SGT)\nName: ${values.name}\nOrganisation: ${values.organisation}\nSite type: ${siteLabel}\nLocation: ${values.location}${phone ? `\nPhone: ${phone}` : ""}${noteText ? `\nNotes: ${noteText}` : ""}`,
+      `Hi StockPoint — I’d like to book a site visit.\nPreferred slot: ${slotLabel} (SGT)\nName: ${values.name}\nOrganisation: ${values.organisation}\nSite type: ${siteLabel}\nLocation: ${values.location}${phone ? `\nPhone: ${phone}` : ""}${noteText ? `\nNotes: ${noteText}` : ""}`,
     );
 
     try {
@@ -145,7 +145,7 @@ export function SiteWalkBooking({
           website: String(data.get("website") ?? ""),
           message:
             noteText ||
-            `Site walk request for ${slotLabel} (Asia/Singapore). Checklist: power, clearance, foot-traffic path, photo of spot.`,
+            `Site visit request for ${slotLabel} (Asia/Singapore). Checklist: power, clearance, foot-traffic path, photo of spot.`,
         }),
       });
 
@@ -215,7 +215,7 @@ export function SiteWalkBooking({
           </span>
           <div>
             <p className="text-[24px] font-semibold leading-[1.18] tracking-[-0.015em] text-[#1d1d1f]">
-              Walk requested
+              Visit requested
             </p>
             <p className="mt-2 text-[17px] font-normal leading-[1.47] tracking-[-0.015em] text-[#333333]">
               {message}
@@ -225,7 +225,7 @@ export function SiteWalkBooking({
 
         <div className="mt-5 rounded-[12px] border border-[#e0e0e0] bg-[#ffffff] p-4 sm:p-5">
           <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#6e6e73]">
-            Site-walk checklist
+            Site-visit checklist
           </p>
           <ul className="mt-3 space-y-2.5 text-[14px] font-normal leading-[1.43] tracking-[-0.015em] text-[#333333]">
             <li className="flex items-start gap-2.5">
@@ -288,7 +288,7 @@ export function SiteWalkBooking({
           Preferred slot (Asia/Singapore)
         </p>
         <p className="mt-1 text-[14px] font-normal leading-[1.43] tracking-[-0.015em] text-[#6e6e73]">
-          Tue–Thu afternoons work best for site walks.
+          Tue to Thu afternoons work best for site visits.
         </p>
         <div className="mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
           {bookingSlots.map((item) => {
@@ -496,7 +496,7 @@ export function SiteWalkBooking({
 
       <div className="flex flex-col gap-1.5">
         <label htmlFor="walk-message" className={LABEL_CLASS}>
-          Notes for the walk
+          Notes for the visit
         </label>
         <textarea
           id="walk-message"
@@ -513,7 +513,7 @@ export function SiteWalkBooking({
           className={PRIMARY_BTN_CLASS}
           disabled={status === "submitting"}
         >
-          {status === "submitting" ? "Sending…" : "Request site walk"}
+          {status === "submitting" ? "Sending…" : "Book a site visit"}
         </button>
         <a
           href={whatsappHref()}
@@ -545,7 +545,7 @@ export function SiteWalkBooking({
               rel="noopener noreferrer"
               className="mt-2 inline-flex min-h-[44px] items-center gap-1.5 text-[17px] font-normal leading-[1.47] tracking-[-0.015em] text-[#0066cc] underline-offset-4 hover:underline"
             >
-              <span>Send your site walk details via WhatsApp</span>
+              <span>Send your site visit details via WhatsApp</span>
               <span aria-hidden="true">→</span>
             </a>
           ) : null}

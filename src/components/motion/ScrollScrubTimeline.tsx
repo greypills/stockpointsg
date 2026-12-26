@@ -231,7 +231,7 @@ function StepArchitecturalStage({ activeIndex, isDark }: StageGraphicProps) {
               fontSize="11"
               fontFamily="system-ui, -apple-system, sans-serif"
             >
-              6-tray footprint
+              Floor footprint
             </text>
 
             {/* Dimension callout */}
@@ -405,7 +405,7 @@ function StepArchitecturalStage({ activeIndex, isDark }: StageGraphicProps) {
                 fontWeight="600"
                 fontFamily="system-ui, -apple-system, sans-serif"
               >
-                6 trays stocked
+                Shelves stocked
               </text>
 
               <circle cx="222" cy="124" r="4.5" fill={accent} />
