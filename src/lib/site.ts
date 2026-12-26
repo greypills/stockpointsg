@@ -7,14 +7,14 @@ export const site = {
   legalName: "Stockpoint Pte. Ltd.",
   tagline: "Snack & drink vending · Singapore",
   description:
-    "A snack and drink vending machine for qualifying sites in Singapore. Zero setup cost, cashless, restocked and maintained by a local team. Free trial covers utilities.",
+    "Cashless snack and drink machines for qualifying sites in Singapore. We install, restock and look after them. The free trial covers utilities.",
   url: rawSiteUrl,
   email: "stockpointsg@gmail.com",
   whatsapp: "6597961116",
   whatsappDisplay: "+65 9796 1116",
   whatsappShort: "9796 1116",
   defaultWhatsAppMessage:
-    "Hi StockPoint — I’d like to ask about a free trial for our site.",
+    "Hi StockPoint, I’d like to ask about a free trial for our site.",
   docs: {
     overview: {
       href: "/docs/Stockpoint_One_Page_Overview.pdf",
@@ -46,13 +46,13 @@ export const nav = [
 export const highlights = [
   { value: "$0", label: "Setup for qualifying sites" },
   { value: "Shelves", label: "Snacks and cold drinks" },
-  { value: "13A", label: "Standard power point" },
+  { value: "13A", label: "Always-on power point" },
   { value: "100%", label: "Cashless: cards, PayNow, wallets" },
 ] as const;
 
 export const siteTypes = [
   { value: "sports-leisure-gym", label: "Sports / leisure / gym / studio" },
-  { value: "hotel-coliving", label: "Hotel / serviced residence / co-living" },
+  { value: "hotel-coliving", label: "Condo / hotel / co-living" },
   { value: "school", label: "School / campus" },
   { value: "dorm-hostel", label: "Dorm / hostel" },
   { value: "office-business-park", label: "CBD office / business park" },
@@ -84,37 +84,37 @@ export const segments: ReadonlyArray<{
     slug: "sports",
     siteType: "sports-leisure-gym",
     title: "Sports, leisure & gyms",
-    copy: "Gyms, studios, courts and sports halls that want cold drinks and snacks where members already walk past.",
+    copy: "Cold drinks and snacks for gyms, studios, courts and sports halls, close to where members already walk.",
   },
   {
     slug: "hotels-coliving",
     siteType: "hotel-coliving",
     title: "Hotels, condominiums & co-living",
-    copy: "Condominiums, serviced residences and co-living spaces where residents want a snack or a cold drink without a staffed shop.",
+    copy: "A snack or cold drink for condominiums, hotels and co-living, without running a staffed shop.",
   },
   {
     slug: "schools",
     siteType: "school",
     title: "Schools & campuses",
-    copy: "Schools and campuses that want snacks and chilled drinks where students already gather, including after CCA.",
+    copy: "Snacks and chilled drinks for schools and campuses, including after CCA.",
   },
   {
     slug: "dorms",
     siteType: "dorm-hostel",
     title: "Dorms & hostels",
-    copy: "Hostels and dorms where people get back late and the canteen is already shut.",
+    copy: "Something to eat for hostels and dorms, after the canteen has shut.",
   },
   {
     slug: "offices",
     siteType: "office-business-park",
     title: "Offices & business parks",
-    copy: "Office pantries in the CBD and business parks, for early starts, late meetings and everything in between.",
+    copy: "A pantry backup for CBD offices and business parks, from early starts to late meetings.",
   },
   {
     slug: "industrial",
     siteType: "industrial-logistics",
     title: "Industrial & logistics",
-    copy: "Warehouses, factories and logistics sites with break areas that run on shift patterns.",
+    copy: "Break-area snacks and drinks for warehouses, factories and logistics sites on shift work.",
   },
 ];
 
@@ -122,37 +122,37 @@ export const menuCategories = {
   snacks: [
     {
       name: "Less-sugar picks",
-      detail: "Baked chips, nuts and seeds, or nut-free swaps if your site asks for them",
+      detail: "Baked chips, nuts and seeds. Nut-free swaps if your site asks.",
     },
     {
       name: "Local favourites",
-      detail: "Familiar Singapore snacks that sell steadily through the week",
+      detail: "Familiar Singapore snacks people already know.",
     },
     {
       name: "Protein & energy bars",
-      detail: "For after a workout or a mid-afternoon break",
+      detail: "Handy after a workout or a mid-afternoon break.",
     },
     {
       name: "Everyday classics",
-      detail: "Crisps, biscuits and savoury bites people reach for between meetings",
+      detail: "Crisps, biscuits and savoury bites for between meetings.",
     },
   ],
   drinks: [
     {
       name: "Chilled soft drinks & water",
-      detail: "Still, sparkling and classic cans, kept cold",
+      detail: "Still, sparkling and classic cans, kept cold.",
     },
     {
       name: "Less-sugar drinks",
-      detail: "Teas, botanical drinks and low-sugar refreshers",
+      detail: "Teas, botanical drinks and low-sugar refreshers.",
     },
     {
       name: "Ready-to-drink coffee & tea",
-      detail: "Cold cans and bottles for early starts and late shifts",
+      detail: "Cold cans and bottles for early starts and late shifts.",
     },
     {
       name: "Isotonic drinks",
-      detail: "Hydration picks for gyms, studios and sports venues",
+      detail: "A cold drink after the gym, studio or sports hall.",
     },
   ],
 } as const;
@@ -160,7 +160,7 @@ export const menuCategories = {
 export const faqs = [
   {
     q: "What does it cost us?",
-    a: "Nothing to set up, for qualifying sites. The free trial covers delivery, installation, stocking, restocking, maintenance and utilities. If it works well, revenue share is open for discussion.",
+    a: "For qualifying sites, nothing to set up. The free trial covers delivery, installation, stocking, restocking, maintenance and utilities. If it works well, revenue share is open for discussion.",
   },
   {
     q: "Who can have a machine?",
@@ -168,11 +168,11 @@ export const faqs = [
   },
   {
     q: "How much space and power do we need?",
-    a: "Floor space for one snack and drink machine, a small indoor or sheltered spot out of rain and direct sun, and a standard always-on 13A power point nearby. We confirm the spot on a short site visit.",
+    a: "A small indoor or sheltered spot, out of rain and direct sun, plus a standard always-on 13A power point nearby. We confirm the spot on a short site visit.",
   },
   {
     q: "How long is the free trial?",
-    a: "The trial length is flexible. It is usually 1 to 6 months, agreed with you for your site.",
+    a: "Usually 1 to 6 months. We agree the length with you for your site.",
   },
   {
     q: "What can people pay with?",
@@ -180,11 +180,11 @@ export const faqs = [
   },
   {
     q: "What does the machine sell?",
-    a: "Packaged snacks and chilled drinks. We agree the starting mix with you, then adjust it from what sells.",
+    a: "Packaged snacks and chilled drinks. We agree the starting mix with you, then change it as we see what sells.",
   },
   {
     q: "How often do you restock?",
-    a: "Restocking is scheduled around sales and stock levels. If something needs a repair, we aim to respond within 24–48 hours.",
+    a: "We restock around sales and stock levels. There is no fixed cadence. If something needs a repair, we aim to respond within 24–48 hours.",
   },
   {
     q: "How do we end the trial?",
@@ -199,15 +199,15 @@ export const faqs = [
 export const steps = [
   {
     title: "Chat",
-    copy: "Tell us about your site, who uses it, and anything the menu needs to avoid.",
+    copy: "Tell us about your site, who uses it, and anything the menu should leave out.",
   },
   {
     title: "Site visit",
-    copy: "We check the spot, the 13A power point and how people move through the space, so the machine goes where it will be used.",
+    copy: "We check the spot, the always-on 13A power point, and how people move through the space.",
   },
   {
     title: "Install",
-    copy: "We deliver, install and fill the snack and drink shelves with a mix picked for your site.",
+    copy: "We deliver, install and fill the shelves with a mix picked for your site.",
   },
   {
     title: "We run it",
@@ -218,19 +218,19 @@ export const steps = [
 export const benefits = [
   {
     title: "Free trial, zero setup cost",
-    copy: "For qualifying sites, we install and run the machine so you can judge it on real use. The free trial covers utilities.",
+    copy: "For qualifying sites, we install and run the machine so you can judge it on real use. The trial covers utilities.",
   },
   {
-    title: "Fully managed vending",
-    copy: "Stocking, restocking, cleaning and repairs stay with us. Your team does not have to look after the machine.",
+    title: "Fully managed",
+    copy: "Stocking, restocking, cleaning and repairs stay with us. Your team does not look after the machine.",
   },
   {
     title: "Cashless checkout",
-    copy: "Cards, PayNow and mobile wallets, so nobody has to hunt for coins.",
+    copy: "Cards, PayNow and mobile wallets. Nobody needs to hunt for coins.",
   },
   {
     title: "A menu that fits your site",
-    copy: "We agree the range with you, then adjust it from what sells. Nut-free mixes can be discussed if your site needs them.",
+    copy: "We agree the range with you, then adjust it from what sells. If you need a nut-free mix, we can talk that through.",
   },
   {
     title: "There when the pantry isn’t",
@@ -238,6 +238,6 @@ export const benefits = [
   },
   {
     title: "A Singapore team you can WhatsApp",
-    copy: "Message the Singapore team that runs your machine. You deal with people here, on WhatsApp.",
+    copy: "You deal with our Singapore team on WhatsApp, including restocking and repair questions.",
   },
 ] as const;

@@ -146,7 +146,7 @@ export function SiteFitQuiz() {
     const noteText = String(data.get("message") || "").trim();
 
     const prefilledWhatsApp = whatsappHref(
-      `Hi StockPoint — I completed the site-fit quiz (${fit.label}).\nName: ${values.name}\nOrganisation: ${values.organisation}\nLocation: ${values.location}${noteText ? `\nNotes: ${noteText}` : ""}`,
+      `Hi StockPoint, I completed the site-fit quiz (${fit.label}).\nName: ${values.name}\nOrganisation: ${values.organisation}\nLocation: ${values.location}${noteText ? `\nNotes: ${noteText}` : ""}`,
     );
 
     try {
@@ -186,27 +186,27 @@ export function SiteFitQuiz() {
         if (payload.code === "UNCONFIGURED") {
           setStatus("unconfigured");
           setMessage(
-            `Form delivery isn’t configured yet. WhatsApp ${site.whatsappShort} or email ${site.email}.`,
+            `The form isn’t sending yet. WhatsApp ${site.whatsappShort} or email ${site.email}.`,
           );
           return;
         }
         setStatus("error");
         setMessage(
           payload.error ??
-            `Something went wrong. WhatsApp ${site.whatsappShort}.`,
+            `Something went wrong. Please WhatsApp ${site.whatsappShort}.`,
         );
         return;
       }
 
       setStatus("success");
       setMessage(
-        "Thanks, we’ve got your answers. Grab the overview and menu below, and we’ll be in touch by email soon.",
+        "Thanks, we’ve got your answers. The overview and menu are below, and we’ll email you soon.",
       );
       form.reset();
     } catch {
       setFallbackWhatsApp(prefilledWhatsApp);
       setStatus("error");
-      setMessage(`Network error. WhatsApp ${site.whatsappShort}.`);
+      setMessage(`We couldn’t send that. Please WhatsApp ${site.whatsappShort}.`);
     }
   }
 
@@ -355,7 +355,7 @@ export function SiteFitQuiz() {
       <div className="rounded-[18px] border border-[#e0e0e0] bg-[#f5f5f7] p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#6e6e73]">
-            Site signal
+            Your site
           </p>
           <span
             className={`inline-flex items-center rounded-full border px-3 py-1 text-[12px] font-semibold leading-[1.2] ${toneBadgeClass}`}
@@ -429,7 +429,7 @@ export function SiteFitQuiz() {
                   One-page overview
                 </p>
                 <p className="mt-0.5 text-[12px] font-normal leading-[1.3] text-[#6e6e73]">
-                  PDF · Placement &amp; free-trial summary
+                  PDF · Trial and placement summary
                 </p>
               </div>
               <span className="mt-3 inline-flex items-center gap-1 text-[14px] font-semibold text-[#0066cc] group-hover:underline">
@@ -447,7 +447,7 @@ export function SiteFitQuiz() {
                   Sample menu preview
                 </p>
                 <p className="mt-0.5 text-[12px] font-normal leading-[1.3] text-[#6e6e73]">
-                  PDF · Curated snacks &amp; chilled drinks
+                  PDF · Sample snacks and chilled drinks
                 </p>
               </div>
               <span className="mt-3 inline-flex items-center gap-1 text-[14px] font-semibold text-[#0066cc] group-hover:underline">
@@ -483,8 +483,8 @@ export function SiteFitQuiz() {
           </div>
 
           <p className="text-[17px] font-normal leading-[1.47] tracking-[-0.015em] text-[#6e6e73]">
-            Leave your details and we’ll email you about your site, along with
-            the overview and sample menu.
+            Leave your details and we’ll email you about your site, with the
+            overview and sample menu.
           </p>
 
           <div className="grid gap-4 sm:grid-cols-2">
@@ -592,7 +592,7 @@ export function SiteFitQuiz() {
               id="quiz-message"
               name="message"
               maxLength={3000}
-              placeholder="Placement ideas, menu needs, decision timing…"
+              placeholder="Placement ideas, menu needs, or timing…"
               className={`${inputClass(false)} min-h-[112px] resize-y py-3`}
             />
           </div>
@@ -603,7 +603,7 @@ export function SiteFitQuiz() {
               className={PRIMARY_BTN_CLASS}
               disabled={status === "submitting"}
             >
-              {status === "submitting" ? "Sending…" : "Send my site fit"}
+              {status === "submitting" ? "Sending…" : "Send my answers"}
             </button>
             <a
               href={whatsappHref()}

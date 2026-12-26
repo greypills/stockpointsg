@@ -127,7 +127,7 @@ export function parseLeadBody(
   if (source === "booking" && !bookingSlot) {
     return {
       ok: false,
-      error: "Please choose a preferred walk slot.",
+      error: "Please choose a preferred visit slot.",
       status: 400,
     };
   }
@@ -168,7 +168,7 @@ function sourceLabel(source: LeadSource) {
     case "quiz":
       return "Site-fit quiz";
     case "booking":
-      return "Site-walk booking";
+      return "Site-visit booking";
     default:
       return "Contact form";
   }
@@ -206,7 +206,7 @@ export async function deliverLead(
     `Source: ${sourceLabel(lead.source)}`,
     lead.segment ? `Segment: ${lead.segment}` : "",
     lead.quizFit ? `Quiz fit: ${lead.quizFit}` : "",
-    lead.bookingSlot ? `Preferred walk slot: ${lead.bookingSlot} (SGT)` : "",
+    lead.bookingSlot ? `Preferred visit slot: ${lead.bookingSlot} (SGT)` : "",
     lead.phone ? `Phone / WhatsApp: ${lead.phone}` : "",
     quizLines ? `\nQuiz answers:\n${quizLines}` : "",
     "",
@@ -217,7 +217,7 @@ export async function deliverLead(
 
   const subjectPrefix =
     lead.source === "booking"
-      ? "[StockPoint site walk]"
+      ? "[StockPoint site visit]"
       : lead.source === "quiz"
         ? "[StockPoint quiz lead]"
         : "[StockPoint free trial]";

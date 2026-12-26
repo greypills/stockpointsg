@@ -15,20 +15,15 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — Snack and drink vending machine Singapore`,
+    default: `${site.name} — Snack and drink vending in Singapore`,
     template: `%s · ${site.name}`,
   },
   description: site.description,
   applicationName: site.name,
   keywords: [
-    "snack and drink vending machine Singapore",
-    "combo vending machine Singapore",
-    "vending machine free trial Singapore",
-    "office pantry vending machine",
-    "gym vending machine Singapore",
-    "school vending machine Singapore",
-    "dormitory vending machine Singapore",
-    "fully managed vending Singapore",
+    "snack and drink vending Singapore",
+    "vending machine free trial",
+    "office pantry vending",
     "StockPoint",
     "Stockpoint Pte Ltd",
   ],
@@ -38,12 +33,12 @@ export const metadata: Metadata = {
     locale: "en_SG",
     url: site.url,
     siteName: site.name,
-    title: `${site.name} — Snack & drink vending, free trial · Singapore`,
+    title: `${site.name} — Snacks and cold drinks, free to try`,
     description: site.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} — Snack & drink vending, free trial · Singapore`,
+    title: `${site.name} — Snacks and cold drinks, free to try`,
     description: site.description,
   },
   robots: {
@@ -95,9 +90,9 @@ const jsonLd = {
       ],
       makesOffer: {
         "@type": "Offer",
-        name: "Free trial of a snack and drink vending machine",
+        name: "Free trial of a snack and drink machine",
         description:
-          "A free trial of a cashless snack and drink vending machine for qualifying sites in Singapore, with installation, stocking, restocking, maintenance and utilities included.",
+          "A free trial for qualifying sites in Singapore, with installation, stocking, restocking, maintenance and utilities included.",
         price: "0",
         priceCurrency: "SGD",
         availability: "https://schema.org/InStock",

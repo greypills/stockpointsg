@@ -31,7 +31,7 @@ export const quizSteps = [
   },
   {
     id: "traffic",
-    question: "Rough foot traffic per day near the spot?",
+    question: "Roughly how many people pass the spot each day?",
     options: [
       { value: "under-100", label: "Under 100" },
       { value: "100-300", label: "100–300" },
@@ -41,11 +41,11 @@ export const quizSteps = [
   },
   {
     id: "readiness",
-    question: "Power + wall/floor space available?",
+    question: "Do you have power and space ready?",
     options: [
       { value: "ready", label: "Yes, ready now" },
-      { value: "minor-works", label: "Yes, minor works" },
-      { value: "unsure", label: "Unsure — need a visit" },
+      { value: "minor-works", label: "Yes, with minor works" },
+      { value: "unsure", label: "Unsure, we need a visit" },
       { value: "not-yet", label: "Not yet" },
     ],
   },
@@ -73,10 +73,10 @@ export function scoreQuizFit(answers: QuizAnswerMap): {
 
   if (traffic === "under-100" || readiness === "not-yet") {
     return {
-      label: "Borderline — a site visit helps confirm fit",
+      label: "A site visit would help confirm the fit",
       tone: "borderline",
       nextStep:
-        "Book a 20-minute site visit or WhatsApp us with photos of the spot.",
+        "Book a 20-minute site visit, or WhatsApp us photos of the spot.",
     };
   }
 
@@ -86,16 +86,16 @@ export function scoreQuizFit(answers: QuizAnswerMap): {
         label: "Strong fit",
         tone: "strong",
         nextStep:
-          "Request a free trial — we’ll line up a site visit and a starting menu.",
+          "Request a free trial. We’ll line up a site visit and a starting menu.",
       };
     }
   }
 
   return {
-    label: "Promising — confirm on site",
+    label: "Promising. Let’s confirm on site",
     tone: "promising",
     nextStep:
-      "Share contact details so we can arrange a site visit and send the overview and menu PDFs.",
+      "Share your details and we’ll arrange a site visit, then send the overview and menu.",
   };
 }
 
@@ -116,7 +116,7 @@ export const bookingSlots = [
   { value: "wed-14:30", label: "Wed · 2:30 pm" },
   { value: "thu-14:00", label: "Thu · 2:00 pm" },
   { value: "thu-16:00", label: "Thu · 4:00 pm" },
-  { value: "flexible", label: "Flexible — suggest a time" },
+  { value: "flexible", label: "Flexible, suggest a time" },
 ] as const;
 
 export const nurtureSequence = [
@@ -124,25 +124,25 @@ export const nurtureSequence = [
     day: 0,
     title: "Thanks + overview",
     subject: "Thanks — StockPoint overview & sample menu",
-    body: `Thanks for reaching out to StockPoint.\n\nHere’s our one-page overview and sample menu so your facilities team can review placement, cashless checkout, and the free-trial model.\n\nOverview: ${site.url}${site.docs.overview.href}\nMenu: ${site.url}${site.docs.menu.href}\n\nReply to this email or WhatsApp ${site.whatsappShort} if you’d like a 20-minute site walk.`,
+    body: `Thanks for reaching out to StockPoint.\n\nHere’s our one-page overview and sample menu, so your facilities team can review placement, cashless checkout and the free trial.\n\nOverview: ${site.url}${site.docs.overview.href}\nMenu: ${site.url}${site.docs.menu.href}\n\nReply to this email or WhatsApp ${site.whatsappShort} if you’d like a 20-minute site visit.`,
   },
   {
     day: 3,
     title: "Segment story",
     subject: "Quick note on how StockPoint works on sites like yours",
-    body: `Following up with a short note on how host sites use StockPoint — free trial install, cashless snacks & chilled drinks, fully managed restocking.\n\nHappy to do a 15-minute call or on-site walk this week.\n\nWhatsApp ${site.whatsappShort} · ${site.email}`,
+    body: `A short note on how StockPoint works on sites like yours: a free trial, cashless snacks and chilled drinks, and restocking looked after by our Singapore team.\n\nHappy to arrange a short call or a site visit this week.\n\nWhatsApp ${site.whatsappShort} · ${site.email}`,
   },
   {
     day: 8,
     title: "What the trial covers",
     subject: "What the StockPoint free trial covers",
-    body: `A quick summary of the free trial: we deliver, install, stock, restock and maintain the machine, and you try it with no lock-in. If it works for your site, we’ll talk through keeping it in place.\n\nBook a walk: ${site.url}/#book-walk`,
+    body: `A quick summary of the free trial: we deliver, install, stock, restock and maintain the machine. For qualifying sites, setup is free and the trial covers utilities. The trial is usually 1 to 6 months. Either party can end it with 1 month’s notice, with no fees, and StockPoint removes the machine.\n\nBook a site visit: ${site.url}/#book-walk`,
   },
   {
     day: 14,
     title: "Last nudge",
     subject: "Still exploring vending for your site?",
-    body: `Checking in once more — happy to answer any facilities or committee questions.\n\nOne thing that helps: do you have a preferred spot (with power), and who decides on amenities?\n\nWhatsApp ${site.whatsappShort} · ${site.email}`,
+    body: `Checking in once more. Happy to answer any facilities or committee questions.\n\nOne thing that helps: do you have a preferred sheltered spot with always-on 13A power, and who decides on amenities?\n\nWhatsApp ${site.whatsappShort} · ${site.email}`,
   },
 ] as const;
 
@@ -164,15 +164,15 @@ export const segmentLandings: SegmentLanding[] = [
     slug: "sports",
     navLabel: "Sports & gyms",
     title: "Sports, leisure & gyms",
-    metaTitle: "Gym vending machine Singapore",
-    headline: "Cold drinks and snacks, right off the court.",
+    metaTitle: "Gym and sports vending in Singapore",
+    headline: "Cold drinks and snacks, just off the court.",
     blurb:
-      "A gym vending machine for studios, courts, climbing walls and sports halls in Singapore. We install, restock and maintain it. For qualifying sites.",
+      "A machine for studios, courts, climbing walls and sports halls in Singapore. We install, restock and look after it. For qualifying sites.",
     proof: "Typical spots: reception, the corridor to the courts, spectator areas",
     bullets: [
-      "Members can pick up water, isotonic drinks and snacks on the way to and from the courts, without a staffed counter.",
+      "Members can pick up water, isotonic drinks and snacks on the way to and from the courts, with no staffed counter.",
       "Checkout is cashless, so your team does not run a till or keep small change.",
-      "A free trial lets you see what members actually buy, with zero setup cost for qualifying sites.",
+      "A free trial lets you see what members actually buy. For qualifying sites, setup is free.",
     ],
     siteTypeValue: "sports-leisure-gym",
     cta: "Request a free trial",
@@ -181,15 +181,15 @@ export const segmentLandings: SegmentLanding[] = [
     slug: "hotels-coliving",
     navLabel: "Hotels & co-living",
     title: "Hotels, condominiums & co-living",
-    metaTitle: "Vending machine for hotels, condos & co-living, Singapore",
+    metaTitle: "Vending for hotels, condos and co-living in Singapore",
     headline: "A late-night snack, without a late-night shop.",
     blurb:
-      "A cashless snack and drink vending machine for condominiums, hotels, serviced residences and co-living spaces in Singapore. Residents can buy at any hour, and your team does not have to run it.",
+      "Cashless snacks and drinks for condominiums, hotels, serviced residences and co-living in Singapore. Residents can buy at any hour. Your team does not have to run it.",
     proof: "Typical spots: lift lobbies, clubhouses, mail rooms, side lobbies",
     bullets: [
       "Residents and guests can get a snack or cold drink outside shop hours, with no night-shift staffing.",
       "We agree a starting mix for your site, then adjust it from what people actually buy.",
-      "A Singapore team you can WhatsApp handles stocking, restocking and repairs.",
+      "A Singapore team you can WhatsApp looks after stocking, restocking and repairs.",
     ],
     siteTypeValue: "hotel-coliving",
     cta: "Request a free trial",
@@ -198,15 +198,15 @@ export const segmentLandings: SegmentLanding[] = [
     slug: "schools",
     navLabel: "Schools",
     title: "Schools & campuses",
-    metaTitle: "School vending machine Singapore",
+    metaTitle: "School vending in Singapore",
     headline: "Hungry after CCA? Sorted.",
     blurb:
-      "A school vending machine with snacks and chilled drinks where students already gather. We install, restock and maintain it. For qualifying school sites in Singapore.",
+      "Snacks and chilled drinks where students already gather. We install, restock and look after the machine. For qualifying school sites in Singapore.",
     proof: "Typical spots: covered walkways, CCA blocks, boarding houses",
     bullets: [
       "Students can pick up a snack or cold drink after CCA, without keeping the canteen open.",
-      "If your school needs a nut-free or less-sugar mix, we can set that with you.",
-      "Your estates team can judge the fit on a free trial, with zero setup cost for qualifying sites.",
+      "If your school needs a nut-free or less-sugar mix, we can talk that through with you.",
+      "Your estates team can judge the fit on a free trial. For qualifying sites, setup is free.",
     ],
     siteTypeValue: "school",
     cta: "Request a free trial",
@@ -215,10 +215,10 @@ export const segmentLandings: SegmentLanding[] = [
     slug: "dorms",
     navLabel: "Dorms",
     title: "Dorms & hostels",
-    metaTitle: "Dormitory & hostel vending machine Singapore",
+    metaTitle: "Dorm and hostel vending in Singapore",
     headline: "Something to eat when residents get back late.",
     blurb:
-      "A dormitory vending machine with snacks and chilled drinks for hostels and dorms in Singapore, there after the canteen closes. Your ops team does not have to run it.",
+      "Snacks and chilled drinks for hostels and dorms in Singapore, after the canteen closes. Your ops team does not have to run it.",
     proof: "Typical spots: common rooms, lift lobbies, pantry corridors",
     bullets: [
       "Residents can get snacks and cold drinks after the canteen closes, including on late returns.",
@@ -232,15 +232,15 @@ export const segmentLandings: SegmentLanding[] = [
     slug: "offices",
     navLabel: "Offices",
     title: "Offices & business parks",
-    metaTitle: "Office pantry vending machine Singapore",
+    metaTitle: "Office pantry vending in Singapore",
     headline: "A stocked office pantry, minus the pantry run.",
     blurb:
-      "An office pantry vending machine for CBD offices and business parks in Singapore. We stock it, clean it and fix it, and qualifying sites can try it free first.",
+      "A pantry machine for CBD offices and business parks in Singapore. We stock it, clean it and fix it. Qualifying sites can try it free first.",
     proof: "Typical spots: pantries, lift lobbies, floors that work late",
     bullets: [
       "Staff can get a snack or cold drink for early starts, late meetings and weekend work.",
       "Checkout is cashless with PayNow, cards and mobile wallets, so nobody needs coins.",
-      "You can try it free first and judge it on real use, with utilities covered during the trial.",
+      "Qualifying sites can try it free first and judge it on real use. The trial covers utilities.",
     ],
     siteTypeValue: "office-business-park",
     cta: "Request a free trial",
@@ -249,15 +249,15 @@ export const segmentLandings: SegmentLanding[] = [
     slug: "industrial",
     navLabel: "Industrial",
     title: "Industrial & logistics",
-    metaTitle: "Warehouse & factory vending machine Singapore",
-    headline: "A break-room vending machine that keeps up with your shifts.",
+    metaTitle: "Warehouse and factory vending in Singapore",
+    headline: "Snacks and drinks that keep up with your shifts.",
     blurb:
-      "Snacks and chilled drinks for warehouses, factories and logistics sites in Singapore. We restock and maintain the machine, so your team does not have to look after it.",
+      "Snacks and chilled drinks for warehouses, factories and logistics sites in Singapore. We restock and maintain the machine, so your team does not have to.",
     proof: "Typical spots: canteen annexes, rest areas, gatehouse corridors",
     bullets: [
       "Break areas stay stocked around shift changes, so people can grab a snack or cold drink between jobs.",
-      "Restocking and repairs stay with us. Repair response is 24–48 hours.",
-      "A free trial comes first for qualifying sites, with zero setup cost and utilities covered.",
+      "Restocking and repairs stay with us. If something needs a repair, we aim to respond within 24–48 hours.",
+      "A free trial comes first for qualifying sites, with setup free and utilities covered.",
     ],
     siteTypeValue: "industrial-logistics",
     cta: "Request a free trial",
