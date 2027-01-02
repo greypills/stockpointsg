@@ -114,7 +114,7 @@ export function ContactForm({
       next.location = "Please share your area or building in Singapore.";
     }
     if (!values.message) {
-      next.message = "Tell us briefly about your site or menu needs.";
+      next.message = "Tell us a little about your site or menu needs.";
     }
     return next;
   }
@@ -151,7 +151,7 @@ export function ContactForm({
 
     const siteLabel = getSiteTypeLabel(values.siteType) ?? values.siteType;
     const prefilledWhatsApp = whatsappHref(
-      `Hi StockPoint — I’d like to request a free trial.\nName: ${values.name}\nOrganisation: ${values.organisation}\nSite type: ${siteLabel}\nLocation: ${values.location}\nDetails: ${values.message}`,
+      `Hi StockPoint, I’d like to request a free trial.\nName: ${values.name}\nOrganisation: ${values.organisation}\nSite type: ${siteLabel}\nLocation: ${values.location}\nDetails: ${values.message}`,
     );
 
     try {
@@ -182,21 +182,21 @@ export function ContactForm({
         if (payload.code === "UNCONFIGURED") {
           setStatus("unconfigured");
           setStatusMessage(
-            `Form delivery isn’t configured yet. Send your details via WhatsApp (${site.whatsappShort}) or email ${site.email}.`,
+            `The form isn’t sending yet. WhatsApp ${site.whatsappShort} or email ${site.email} with your details.`,
           );
           return;
         }
         setStatus("error");
         setStatusMessage(
           payload.error ??
-            `Something went wrong. WhatsApp ${site.whatsappShort} or email ${site.email}.`,
+            `Something went wrong. Please WhatsApp ${site.whatsappShort} or email ${site.email}.`,
         );
         return;
       }
 
       setStatus("success");
       setStatusMessage(
-        `Thanks, ${values.name} — we’ve received your request and will reply from ${site.email} shortly. Day 0 nurture: grab the overview & menu below while you wait.`,
+        `Thanks, ${values.name}. We’ve got your request and will reply from ${site.email} shortly. The overview and menu are below if you want them now.`,
       );
       form.reset();
       setSelectedSiteType(defaultSiteType);
@@ -204,7 +204,7 @@ export function ContactForm({
       setFallbackWhatsApp(prefilledWhatsApp);
       setStatus("error");
       setStatusMessage(
-        `Network error. Send your details via WhatsApp (${site.whatsappShort}) or email ${site.email}.`,
+        `We couldn’t send that. WhatsApp ${site.whatsappShort} or email ${site.email} with your details.`,
       );
     }
   }
@@ -286,7 +286,7 @@ export function ContactForm({
             name="organisation"
             autoComplete="organization"
             maxLength={160}
-            placeholder="e.g. Acme Fitness / St. Andrew’s Campus"
+            placeholder="e.g. a gym, school or office name"
             required
             className={inputClass(Boolean(errors.organisation))}
             aria-invalid={Boolean(errors.organisation)}
@@ -384,7 +384,7 @@ export function ContactForm({
             name="message"
             maxLength={3000}
             required
-            placeholder="Foot traffic, preferred placement, menu needs (e.g. nut-free)…"
+            placeholder="Who uses the site, where the machine could go, menu needs…"
             defaultValue={defaultMessage}
             className={`${inputClass(Boolean(errors.message))} min-h-[120px] resize-y py-3`}
             aria-invalid={Boolean(errors.message)}

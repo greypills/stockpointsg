@@ -48,7 +48,7 @@ function StepArchitecturalStage({ activeIndex, isDark }: StageGraphicProps) {
     >
       <div className="mb-3 flex items-center justify-between text-[12px] font-normal tracking-[-0.01em]">
         <span className={isDark ? "text-[#cccccc]" : "text-[#7a7a7a]"}>
-          Rollout blueprint
+          How it rolls out
         </span>
         <span
           className={`font-semibold tabular-nums ${
@@ -221,7 +221,7 @@ function StepArchitecturalStage({ activeIndex, isDark }: StageGraphicProps) {
               fontWeight="600"
               fontFamily="system-ui, -apple-system, sans-serif"
             >
-              Compact Bay
+              Machine spot
             </text>
             <text
               x="126"
@@ -231,7 +231,7 @@ function StepArchitecturalStage({ activeIndex, isDark }: StageGraphicProps) {
               fontSize="11"
               fontFamily="system-ui, -apple-system, sans-serif"
             >
-              6-tray footprint
+              Floor space
             </text>
 
             {/* Dimension callout */}
@@ -277,7 +277,7 @@ function StepArchitecturalStage({ activeIndex, isDark }: StageGraphicProps) {
               fontWeight="700"
               fontFamily="system-ui, -apple-system, sans-serif"
             >
-              13A Socket
+              13A point
             </text>
             <text
               x="282"
@@ -287,7 +287,7 @@ function StepArchitecturalStage({ activeIndex, isDark }: StageGraphicProps) {
               fontSize="10"
               fontFamily="system-ui, -apple-system, sans-serif"
             >
-              Standard SG plug
+              Always-on power
             </text>
           </svg>
         </div>
@@ -405,7 +405,7 @@ function StepArchitecturalStage({ activeIndex, isDark }: StageGraphicProps) {
                 fontWeight="600"
                 fontFamily="system-ui, -apple-system, sans-serif"
               >
-                6 trays stocked
+                Shelves stocked
               </text>
 
               <circle cx="222" cy="124" r="4.5" fill={accent} />
@@ -458,17 +458,17 @@ function StepArchitecturalStage({ activeIndex, isDark }: StageGraphicProps) {
               fontWeight="600"
               fontFamily="system-ui, -apple-system, sans-serif"
             >
-              Auto-restock trigger
+              Restock from sales
             </text>
 
             {/* 6 tray telemetry bars */}
             {[
-              { label: "T1", height: 92, active: false },
-              { label: "T2", height: 74, active: false },
-              { label: "T3", height: 104, active: false },
-              { label: "T4", height: 84, active: true },
-              { label: "T5", height: 112, active: true },
-              { label: "T6", height: 98, active: true },
+              { label: "S1", height: 92, active: false },
+              { label: "S2", height: 74, active: false },
+              { label: "S3", height: 104, active: false },
+              { label: "D1", height: 84, active: true },
+              { label: "D2", height: 112, active: true },
+              { label: "D3", height: 98, active: true },
             ].map((bar, idx) => {
               const x = 32 + idx * 50;
               const y = 148 - bar.height;

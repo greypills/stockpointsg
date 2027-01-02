@@ -533,6 +533,53 @@
   }
 }
 
+/* Hero machine frame.
+   - Mobile (<1024px): crops dead top/bottom black margins around the 720x960 renders so the
+     machine fills more of the viewport above the message cards without clipping any beat.
+   - Desktop (>=1024px): untouched full 3:4 uncropped framing. */
+.vending-cutaway-frame {
+  overflow: hidden;
+  aspect-ratio: 720 / 848;
+  max-width: min(100%, 360px, 40svh);
+}
+
+.vending-cutaway-stage {
+  position: absolute;
+  left: 0;
+  top: -4.72%;
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .vending-cutaway-frame {
+    aspect-ratio: 720 / 888;
+    max-width: min(100%, 440px, 52svh);
+  }
+
+  .vending-cutaway-stage {
+    top: -2.7%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .vending-cutaway-frame {
+    overflow: visible;
+    aspect-ratio: auto;
+    max-width: min(100%, 420px, 56vh);
+  }
+
+  .vending-cutaway-stage {
+    position: relative;
+    top: 0;
+  }
+}
+
+@media (min-width: 1280px) {
+  .vending-cutaway-frame {
+    max-width: min(100%, 540px, 72vh);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

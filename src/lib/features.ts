@@ -31,7 +31,7 @@ export const quizSteps = [
   },
   {
     id: "traffic",
-    question: "Rough foot traffic per day near the spot?",
+    question: "Roughly how many people pass the spot each day?",
     options: [
       { value: "under-100", label: "Under 100" },
       { value: "100-300", label: "100–300" },
@@ -41,22 +41,22 @@ export const quizSteps = [
   },
   {
     id: "readiness",
-    question: "Power + wall/floor space available?",
+    question: "Do you have power and space ready?",
     options: [
       { value: "ready", label: "Yes, ready now" },
-      { value: "minor-works", label: "Yes, minor works" },
-      { value: "unsure", label: "Unsure — need a walk" },
+      { value: "minor-works", label: "Yes, with minor works" },
+      { value: "unsure", label: "Unsure, we need a visit" },
       { value: "not-yet", label: "Not yet" },
     ],
   },
   {
-    id: "commercial",
-    question: "Preferred commercial model?",
+    id: "audience",
+    question: "Who would use the machine most?",
     options: [
-      { value: "revenue-share", label: "Revenue share" },
-      { value: "fixed-rent", label: "Fixed rent to host" },
-      { value: "either", label: "Either — advise us" },
-      { value: "tender", label: "Tender / RFP only" },
+      { value: "staff", label: "Staff or shift workers" },
+      { value: "students", label: "Students" },
+      { value: "members-guests", label: "Members or guests" },
+      { value: "residents", label: "Residents" },
     ],
   },
 ] as const;
@@ -73,10 +73,10 @@ export function scoreQuizFit(answers: QuizAnswerMap): {
 
   if (traffic === "under-100" || readiness === "not-yet") {
     return {
-      label: "Borderline — a site walk helps confirm fit",
+      label: "A site visit would help confirm the fit",
       tone: "borderline",
       nextStep:
-        "Book a short site walk or WhatsApp us with photos of the spot.",
+        "Book a 20-minute site visit, or WhatsApp us a few photos of the spot.",
     };
   }
 
@@ -86,16 +86,16 @@ export function scoreQuizFit(answers: QuizAnswerMap): {
         label: "Strong fit",
         tone: "strong",
         nextStep:
-          "Request a free trial — we’ll line up a site check and curated menu.",
+          "Request a free trial. We’ll arrange a site visit and a starting menu.",
       };
     }
   }
 
   return {
-    label: "Promising — confirm on site",
+    label: "Promising. Let’s confirm on site",
     tone: "promising",
     nextStep:
-      "Share contact details so we can schedule a walk and send overview + menu PDFs.",
+      "Share your details and we’ll arrange a site visit, then send the overview and menu.",
   };
 }
 
@@ -116,7 +116,7 @@ export const bookingSlots = [
   { value: "wed-14:30", label: "Wed · 2:30 pm" },
   { value: "thu-14:00", label: "Thu · 2:00 pm" },
   { value: "thu-16:00", label: "Thu · 4:00 pm" },
-  { value: "flexible", label: "Flexible — suggest a time" },
+  { value: "flexible", label: "Flexible, suggest a time" },
 ] as const;
 
 export const nurtureSequence = [
@@ -124,25 +124,25 @@ export const nurtureSequence = [
     day: 0,
     title: "Thanks + overview",
     subject: "Thanks — StockPoint overview & sample menu",
-    body: `Thanks for reaching out to StockPoint.\n\nHere’s our one-page overview and sample menu so your facilities team can review placement, cashless checkout, and the free-trial model.\n\nOverview: ${site.url}${site.docs.overview.href}\nMenu: ${site.url}${site.docs.menu.href}\n\nReply to this email or WhatsApp ${site.whatsappShort} if you’d like a 20-minute site walk.`,
+    body: `Thanks for reaching out to StockPoint.\n\nHere’s our one-page overview and sample menu, so your facilities team can review placement, cashless checkout and the free trial.\n\nOverview: ${site.url}${site.docs.overview.href}\nMenu: ${site.url}${site.docs.menu.href}\n\nReply to this email or WhatsApp ${site.whatsappShort} if you’d like a 20-minute site visit.`,
   },
   {
     day: 3,
     title: "Segment story",
     subject: "Quick note on how StockPoint works on sites like yours",
-    body: `Following up with a short note on how host sites use StockPoint — free trial install, cashless snacks & chilled drinks, fully managed restocking.\n\nHappy to do a 15-minute call or on-site walk this week.\n\nWhatsApp ${site.whatsappShort} · ${site.email}`,
+    body: `A short note on how StockPoint works on sites like yours: a free trial, cashless snacks and chilled drinks, and restocking by our Singapore team.\n\nHappy to arrange a short call or a site visit this week.\n\nWhatsApp ${site.whatsappShort} · ${site.email}`,
   },
   {
     day: 8,
-    title: "Commercial clarity",
-    subject: "Free trial → optional revenue-share",
-    body: `Sharing how the commercial side works: free trial covers install, stock, restock, and maintenance. After that, we can continue with a simple optional revenue-share if the site is a fit — no pressure before you’ve tried it.\n\nBook a walk: ${site.url}/#book-walk`,
+    title: "What the trial covers",
+    subject: "What the StockPoint free trial covers",
+    body: `A quick summary of the free trial: we deliver, install, stock, restock and maintain the machine. For qualifying sites, setup is free and the trial covers utilities. The trial is usually 1 to 6 months. Either party can end it with 1 month’s notice, with no fees, and StockPoint removes the machine.\n\nBook a site visit: ${site.url}/#book-walk`,
   },
   {
     day: 14,
     title: "Last nudge",
     subject: "Still exploring vending for your site?",
-    body: `Checking in once more — happy to answer any facilities or committee questions.\n\nOne thing that helps: do you have a preferred spot (with power), and who decides on amenities?\n\nWhatsApp ${site.whatsappShort} · ${site.email}`,
+    body: `Checking in once more. Happy to answer any facilities or committee questions.\n\nOne thing that helps: do you have a preferred sheltered spot with always-on 13A power, and who decides on amenities?\n\nWhatsApp ${site.whatsappShort} · ${site.email}`,
   },
 ] as const;
 
@@ -150,6 +150,7 @@ export type SegmentLanding = {
   slug: SegmentSlug;
   navLabel: string;
   title: string;
+  metaTitle: string;
   headline: string;
   blurb: string;
   proof: string;
@@ -163,97 +164,103 @@ export const segmentLandings: SegmentLanding[] = [
     slug: "sports",
     navLabel: "Sports & gyms",
     title: "Sports, leisure & gyms",
-    headline: "Fuel between sets and matches.",
+    metaTitle: "Gym and sports vending in Singapore",
+    headline: "Cold drinks and snacks, right off the court.",
     blurb:
-      "Protein-leaning snacks and chilled drinks at gyms, courts, studios, and event venues — restocked around your schedule.",
-    proof: "Typical fit: reception, corridor to courts, spectator area",
+      "A machine for studios, courts, climbing walls and sports halls in Singapore. We install, restock and maintain it. For qualifying sites.",
+    proof: "Typical spots: reception, the corridor to the courts, spectator areas",
     bullets: [
-      "Recovery snacks and cold drinks where members already pass",
-      "Cashless checkout — no till, no staffed kiosk",
-      "Free trial install so you can judge real usage",
+      "Members can pick up water, isotonic drinks and snacks on the way to and from the courts, with no staffed counter.",
+      "Checkout is cashless, so your team does not run a till or keep small change.",
+      "A free trial lets you see what members actually buy. For qualifying sites, setup is free.",
     ],
     siteTypeValue: "sports-leisure-gym",
-    cta: "Match a sports site",
+    cta: "Request a free trial",
   },
   {
     slug: "hotels-coliving",
     navLabel: "Hotels & co-living",
-    title: "Hotels & co-living",
-    headline: "24/7 convenience without a convenience store.",
+    title: "Hotels, condominiums & co-living",
+    metaTitle: "Vending for hotels, condos and co-living in Singapore",
+    headline: "A late-night snack, without a late-night shop.",
     blurb:
-      "Guests and residents get snacks and chilled drinks downstairs; ops gets a clean, managed amenity.",
-    proof: "Typical fit: clubhouse, mail room, side lobby, lift lobby",
+      "Cashless snacks and drinks for condominiums, hotels, serviced residences and co-living in Singapore. Residents can buy at any hour, and your team does not have to run the machine.",
+    proof: "Typical spots: lift lobbies, clubhouses, mail rooms, side lobbies",
     bullets: [
-      "Around-the-clock access without night-shift staffing",
-      "Menus tuned for hospitality and co-living traffic",
-      "We handle stock, restock, and machine care",
+      "Residents and guests can get a snack or cold drink outside shop hours, with no night-shift staffing.",
+      "We agree a starting mix for your site, then adjust it from what people actually buy.",
+      "A Singapore team you can WhatsApp looks after stocking, restocking and repairs.",
     ],
     siteTypeValue: "hotel-coliving",
-    cta: "See hospitality model",
+    cta: "Request a free trial",
   },
   {
     slug: "schools",
     navLabel: "Schools",
     title: "Schools & campuses",
-    headline: "After CCA hunger, sorted.",
+    metaTitle: "School vending in Singapore",
+    headline: "Hungry after CCA? Sorted.",
     blurb:
-      "Healthier snacks and chilled drinks where students already gather — including nut-free menus when required.",
-    proof: "Typical fit: covered walkways, CCA blocks, boarding houses",
+      "Snacks and chilled drinks where students already gather after lessons and CCA. We install, restock and maintain the machine. For qualifying school sites in Singapore.",
+    proof: "Typical spots: covered walkways, CCA blocks, boarding houses",
     bullets: [
-      "Special menus (e.g. nut-free) from day one",
-      "No canteen overtime or extra F&B staffing",
-      "Free trial so estates teams can evaluate fit",
+      "Students can pick up a snack or cold drink after CCA, without keeping the canteen open.",
+      "If your school needs a nut-free or less-sugar mix, we can talk that through with you.",
+      "Your estates team can judge the fit on a free trial. For qualifying sites, setup is free.",
     ],
     siteTypeValue: "school",
-    cta: "Check school site fit",
+    cta: "Request a free trial",
   },
   {
     slug: "dorms",
     navLabel: "Dorms",
     title: "Dorms & hostels",
-    headline: "Resident amenities that stay stocked.",
+    metaTitle: "Dorm and hostel vending in Singapore",
+    headline: "Something to eat when residents get back late.",
     blurb:
-      "Snacks and chilled drinks for resident floors — without adding work for your operations team.",
-    proof: "Typical fit: common rooms, lift lobbies, pantry corridors",
+      "Snacks and chilled drinks for hostels and dorms in Singapore, after the canteen closes. Your operations team does not have to run the machine.",
+    proof: "Typical spots: common rooms, lift lobbies, pantry corridors",
     bullets: [
-      "Shift-friendly restocking",
-      "Cashless payments for international residents",
-      "Collaborative local partner — WhatsApp-ready",
+      "Residents can get snacks and cold drinks after the canteen closes, including on late returns.",
+      "Cashless payment works for residents who do not carry coins.",
+      "A Singapore team you can WhatsApp looks after restocking and repairs.",
     ],
     siteTypeValue: "dorm-hostel",
-    cta: "Talk dorm placement",
+    cta: "Request a free trial",
   },
   {
     slug: "offices",
     navLabel: "Offices",
     title: "Offices & business parks",
-    headline: "Late meetings deserve better than an empty pantry.",
+    metaTitle: "Office pantry vending in Singapore",
+    headline: "A stocked office pantry, minus the pantry run.",
     blurb:
-      "Smart snack + drink machines for towers and business parks — stocked, cleaned, and revenue-share ready after trial.",
-    proof: "Typical fit: lift lobbies, pantries, 24/7 floors",
+      "A pantry machine for CBD offices and business parks in Singapore. We stock it, clean it and repair it. Qualifying sites can try it free first.",
+    proof: "Typical spots: pantries, lift lobbies, floors that work late",
     bullets: [
-      "Covers early starts and late finishes",
-      "Modern cashless checkout",
-      "Simple path from free trial to optional revenue-share",
+      "Staff can get a snack or cold drink for early starts, late meetings and weekend work.",
+      "Checkout is cashless with PayNow, cards and mobile wallets, so nobody needs coins.",
+      "Qualifying sites can try it free first and judge it on real use. The trial covers utilities.",
     ],
     siteTypeValue: "office-business-park",
-    cta: "Book an office walk",
+    cta: "Request a free trial",
   },
   {
     slug: "industrial",
     navLabel: "Industrial",
     title: "Industrial & logistics",
-    headline: "Break-area access that matches shift patterns.",
+    metaTitle: "Warehouse and factory vending in Singapore",
+    headline: "A break-room vending machine that keeps up with your shifts.",
     blurb:
-      "Reliable snacks and chilled drinks for warehouses, hubs, and new developments — managed so your team doesn’t babysit the machine.",
-    proof: "Typical fit: canteen annex, rest area, gatehouse corridor",
+      "Snacks and chilled drinks for warehouses, factories and logistics sites in Singapore. We restock and maintain the machine, so your team does not have to.",
+    proof: "Typical spots: canteen annexes, rest areas, gatehouse corridors",
     bullets: [
-      "Built for shift traffic",
-      "We handle restock and maintenance",
-      "Free trial before any longer arrangement",
+      "Break areas stay stocked around shift changes, so people can grab a snack or cold drink between jobs.",
+      "Restocking and repairs stay with us. If something needs a repair, we aim to respond within 24–48 hours.",
+      "A free trial comes first for qualifying sites, with setup free and utilities covered.",
     ],
     siteTypeValue: "industrial-logistics",
-    cta: "Check industrial fit",
+    cta: "Request a free trial",
   },
 ];
 
